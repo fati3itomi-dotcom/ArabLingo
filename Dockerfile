@@ -18,9 +18,15 @@ WORKDIR /app/backend
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \
     && pip install --no-cache-dir -r requirements.txt
+
+RUN mkdir -p /opt/camel_tools \
+    && python -c "from camel_tools.data.catalogue import Catalogue; Catalogue.update_catalogue()" \
+    && test -s /opt/camel_tools/catalogue.json
+
 RUN for p in morphology-db-msa-r13 morphology-db-egy-r13 morphology-db-glf-01 morphology-db-lev-01 \
       disambig-mle-calima-msa-r13 disambig-mle-calima-egy-r13 disambig-bert-unfactored-msa \
       disambig-bert-unfactored-egy dialectid-model26; do camel_data -i "$p"; done
+
 COPY backend/ ./
 COPY --from=web /web/dist /app/frontend/dist
 # run as a non-root user (uid 1000 — required by Hugging Face Spaces)
