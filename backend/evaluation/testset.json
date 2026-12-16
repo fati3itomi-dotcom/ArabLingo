@@ -1,0 +1,35 @@
+{
+  "_about": "Hand-annotated evaluation set for ArabLingo diacritization. 'gold' is fully vocalized MSA. Inputs are produced by stripping the gold diacritics, so the letters always match. 'target' is the 0-based index of the ambiguous word whose reading depends on sentence context. Dialect items have no gold: dialect vocalization is not standardized, so they are judged qualitatively.",
+  "msa": [
+    {"id": "H01", "group": "homograph", "gold": "رَفَعَ الطُّلَّابُ الْعَلَمَ فِي الْيَوْمِ الْوَطَنِيِّ", "target": 2, "sense": "عَلَم = flag"},
+    {"id": "H02", "group": "homograph", "gold": "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ", "target": 1, "sense": "عِلْم = knowledge"},
+    {"id": "H03", "group": "homograph", "gold": "عَلَّمَ الْمُعَلِّمُ الطُّلَّابَ الْحِسَابَ", "target": 0, "sense": "عَلَّمَ = he taught"},
+    {"id": "H04", "group": "homograph", "gold": "عَلِمَ الرَّجُلُ بِالْخَبَرِ مُتَأَخِّرًا", "target": 0, "sense": "عَلِمَ = he knew / learned of"},
+    {"id": "H05", "group": "homograph", "gold": "ذَهَبَ مُحَمَّدٌ إِلَى السُّوقِ", "target": 0, "sense": "ذَهَبَ = he went"},
+    {"id": "H06", "group": "homograph", "gold": "اشْتَرَتْ أُمِّي خَاتَمًا مِنَ الذَّهَبِ", "target": 4, "sense": "ذَهَب = gold (metal)"},
+    {"id": "H07", "group": "homograph", "gold": "كَتَبَ الطَّالِبُ الدَّرْسَ", "target": 0, "sense": "كَتَبَ = he wrote"},
+    {"id": "H08", "group": "homograph", "gold": "قَرَأْتُ الْكُتُبَ فِي الْمَكْتَبَةِ", "target": 1, "sense": "كُتُب = books"},
+    {"id": "H09", "group": "homograph", "gold": "قَدِمَ الضَّيْفُ مِنَ السَّفَرِ", "target": 0, "sense": "قَدِمَ = he arrived"},
+    {"id": "H10", "group": "homograph", "gold": "قَدَّمَ الْمُدِيرُ التَّقْرِيرَ", "target": 0, "sense": "قَدَّمَ = he presented"},
+    {"id": "H11", "group": "homograph", "gold": "كَسَرَ اللَّاعِبُ قَدَمَهُ", "target": 2, "sense": "قَدَم = foot"},
+    {"id": "H12", "group": "homograph", "gold": "وَقَّعَ الطَّرَفَانِ الْعَقْدَ أَمْسِ", "target": 2, "sense": "عَقْد = contract"},
+    {"id": "H13", "group": "homograph", "gold": "لَبِسَتِ الْفَتَاةُ عِقْدًا جَمِيلًا", "target": 2, "sense": "عِقْد = necklace"},
+    {"id": "H14", "group": "homograph", "gold": "الشِّعْرُ دِيوَانُ الْعَرَبِ", "target": 0, "sense": "شِعْر = poetry"},
+    {"id": "H15", "group": "homograph", "gold": "قَصَّتِ الْفَتَاةُ شَعْرَهَا", "target": 2, "sense": "شَعْر = hair"},
+    {"id": "H16", "group": "homograph", "gold": "حَمَلَ الْوَلَدُ الْحَقِيبَةَ", "target": 0, "sense": "حَمَلَ = he carried"},
+    {"id": "M01", "group": "msa", "gold": "يَعْمَلُ الْمُهَنْدِسُونَ فِي الْمَشْرُوعِ مُنْذُ سَنَتَيْنِ"},
+    {"id": "M02", "group": "msa", "gold": "سَافَرَتِ الْعَائِلَةُ إِلَى الرِّيَاضِ فِي الصَّيْفِ"},
+    {"id": "M03", "group": "msa", "gold": "هَلْ تَسْتَطِيعُ أَنْ تُسَاعِدَنِي فِي تَرْجَمَةِ هَذِهِ الرِّسَالَةِ"},
+    {"id": "M04", "group": "msa", "gold": "شَرِبَ الطِّفْلُ الْحَلِيبَ قَبْلَ النَّوْمِ"},
+    {"id": "M05", "group": "msa", "gold": "تَتَعَلَّمُ الطَّالِبَاتُ اللُّغَةَ الْعَرَبِيَّةَ بِسُرْعَةٍ"},
+    {"id": "M06", "group": "msa", "gold": "ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ صَبَاحًا"}
+  ],
+  "dialect": [
+    {"id": "D01", "dialect": "Saudi / Gulf", "text": "وش رأيك في الفكرة", "msa": "مَا رَأْيُكَ فِي الْفِكْرَةِ؟"},
+    {"id": "D02", "dialect": "Saudi / Gulf", "text": "أبغى أروح السوق بكرة", "msa": "أُرِيدُ أَنْ أَذْهَبَ إِلَى السُّوقِ غَدًا"},
+    {"id": "D03", "dialect": "Saudi / Gulf", "text": "والله مبسوط اليوم", "msa": "وَاللَّهِ أَنَا سَعِيدٌ الْيَوْمَ"},
+    {"id": "D04", "dialect": "Egyptian", "text": "إزيك عامل إيه النهارده", "msa": "كَيْفَ حَالُكَ؟ مَاذَا تَفْعَلُ الْيَوْمَ؟"},
+    {"id": "D05", "dialect": "Levantine", "text": "شو بدك تاكل اليوم", "msa": "مَاذَا تُرِيدُ أَنْ تَأْكُلَ الْيَوْمَ؟"},
+    {"id": "D06", "dialect": "Levantine", "text": "كيفك شو الأخبار", "msa": "كَيْفَ حَالُكَ؟ مَا الْأَخْبَارُ؟"}
+  ]
+}

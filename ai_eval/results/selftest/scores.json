@@ -1,0 +1,263 @@
+{
+ "meta": {
+  "run_id": "20261216-160643",
+  "started": "2026-12-16T16:06:43",
+  "cases_sha": "a276bc3a3452d7fe",
+  "frozen_sha": "b9da76c708a074ad",
+  "prompt_sha": "ed33726d22eb4b07",
+  "n_cases": 57,
+  "repeats": 2,
+  "python": "3.13.18",
+  "providers": [
+   {
+    "name": "mock_gold",
+    "kind": "mock_gold",
+    "price_per_1m_input_usd": 1.0,
+    "price_per_1m_output_usd": 2.0,
+    "api_key_env": null
+   },
+   {
+    "name": "mock_weak",
+    "kind": "mock_weak",
+    "seed": 1,
+    "price_per_1m_input_usd": 0.5,
+    "price_per_1m_output_usd": 1.0,
+    "api_key_env": null
+   }
+  ],
+  "simulated": true,
+  "finished": "2026-12-16T16:06:43"
+ },
+ "providers": {
+  "mock_gold": {
+   "n_replies": 114,
+   "translation": 1.0,
+   "translation_n": 114,
+   "context": 1.0,
+   "context_n": 114,
+   "diacritization": 0.9708934993455116,
+   "diacritization_n": 90,
+   "pronunciation": 1.0,
+   "pronunciation_n": 12,
+   "synonyms": 1.0,
+   "synonyms_n": 28,
+   "regional": 1.0,
+   "regional_n": 18,
+   "schema": 1.0,
+   "schema_n": 114,
+   "overall": 0.9958419284779303,
+   "latency_mean": 50.0,
+   "latency_p50": 50.0,
+   "latency_p95": 50.0,
+   "failures": 0,
+   "json_fail": 0,
+   "schema_fail": 0,
+   "input_tokens": 103614,
+   "output_tokens": 12310,
+   "usage_estimated": true,
+   "cost_usd": 0.128234,
+   "cost_per_1000_requests_usd": 1.124859649122807,
+   "homograph_reading_accuracy": 1.0,
+   "homograph_choice_rate": 1.0,
+   "der_final_mean": 0.06548962647259861,
+   "variety_accuracy": 1.0,
+   "clarification_accuracy": 1.0,
+   "chrf_mean": 100.0,
+   "consistency": 1.0,
+   "by_category": {
+    "msa_homograph": {
+     "translation": 1.0,
+     "context": 1.0,
+     "diacritization": 0.93873495570477,
+     "pronunciation": null,
+     "synonyms": 1.0,
+     "regional": null,
+     "schema": 1.0,
+     "n": 32
+    },
+    "msa_general": {
+     "translation": 1.0,
+     "context": 1.0,
+     "diacritization": 0.9176120448179272,
+     "pronunciation": null,
+     "synonyms": null,
+     "regional": null,
+     "schema": 1.0,
+     "n": 8
+    },
+    "saudi": {
+     "translation": 1.0,
+     "context": 1.0,
+     "diacritization": 1.0,
+     "pronunciation": 1.0,
+     "synonyms": 1.0,
+     "regional": 1.0,
+     "schema": 1.0,
+     "n": 24
+    },
+    "egyptian": {
+     "translation": 1.0,
+     "context": 1.0,
+     "diacritization": 1.0,
+     "pronunciation": 1.0,
+     "synonyms": 1.0,
+     "regional": 1.0,
+     "schema": 1.0,
+     "n": 20
+    },
+    "regional_word": {
+     "translation": 1.0,
+     "context": 1.0,
+     "diacritization": null,
+     "pronunciation": null,
+     "synonyms": 1.0,
+     "regional": 1.0,
+     "schema": 1.0,
+     "n": 10
+    },
+    "needs_clarification": {
+     "translation": 1.0,
+     "context": 1.0,
+     "diacritization": null,
+     "pronunciation": null,
+     "synonyms": null,
+     "regional": null,
+     "schema": 1.0,
+     "n": 8
+    },
+    "en_to_arabic": {
+     "translation": 1.0,
+     "context": 1.0,
+     "diacritization": 1.0,
+     "pronunciation": null,
+     "synonyms": null,
+     "regional": null,
+     "schema": 1.0,
+     "n": 12
+    }
+   }
+  },
+  "mock_weak": {
+   "n_replies": 114,
+   "translation": 0.6332694201045381,
+   "translation_n": 114,
+   "context": 0.6871345029239766,
+   "context_n": 114,
+   "diacritization": 0.8086643704497162,
+   "diacritization_n": 90,
+   "pronunciation": 0.8333333333333334,
+   "pronunciation_n": 12,
+   "synonyms": 0.3333333333333333,
+   "synonyms_n": 30,
+   "regional": 0.2222222222222222,
+   "regional_n": 18,
+   "schema": 0.8245614035087719,
+   "schema_n": 114,
+   "overall": 0.6203597979822703,
+   "latency_mean": 3152.644041978647,
+   "latency_p50": 3151.1054959954545,
+   "latency_p95": 3958.5615339786846,
+   "failures": 0,
+   "json_fail": 6,
+   "schema_fail": 20,
+   "input_tokens": 102600,
+   "output_tokens": 43380,
+   "usage_estimated": true,
+   "cost_usd": 0.09468,
+   "cost_per_1000_requests_usd": 0.8305263157894737,
+   "homograph_reading_accuracy": 0.6428571428571429,
+   "homograph_choice_rate": 1.0,
+   "der_final_mean": 0.0894501849868207,
+   "variety_accuracy": 1.0,
+   "clarification_accuracy": 0.7441860465116279,
+   "chrf_mean": 61.83191489361702,
+   "consistency": 1.0,
+   "by_category": {
+    "msa_homograph": {
+     "translation": 0.6468595842504662,
+     "context": 0.7083333333333334,
+     "diacritization": 0.7949655306853449,
+     "pronunciation": null,
+     "synonyms": 0.4,
+     "regional": null,
+     "schema": 0.875,
+     "n": 32
+    },
+    "msa_general": {
+     "translation": 0.7693823272790141,
+     "context": 1.0,
+     "diacritization": 0.9176120448179272,
+     "pronunciation": null,
+     "synonyms": null,
+     "regional": null,
+     "schema": 1.0,
+     "n": 8
+    },
+    "saudi": {
+     "translation": 0.5815163764890877,
+     "context": 0.6666666666666666,
+     "diacritization": 0.8888888888888888,
+     "pronunciation": 0.75,
+     "synonyms": 0.0,
+     "regional": 0.0,
+     "schema": 0.75,
+     "n": 24
+    },
+    "egyptian": {
+     "translation": 0.6560080719134104,
+     "context": 0.65,
+     "diacritization": 0.7,
+     "pronunciation": 1.0,
+     "synonyms": 1.0,
+     "regional": 0.0,
+     "schema": 0.7,
+     "n": 20
+    },
+    "regional_word": {
+     "translation": 0.6377419280117419,
+     "context": 0.8,
+     "diacritization": null,
+     "pronunciation": null,
+     "synonyms": 0.5,
+     "regional": 0.5,
+     "schema": 0.8,
+     "n": 10
+    },
+    "needs_clarification": {
+     "translation": 0.8067014972464994,
+     "context": 0.8333333333333333,
+     "diacritization": null,
+     "pronunciation": null,
+     "synonyms": null,
+     "regional": null,
+     "schema": 1.0,
+     "n": 8
+    },
+    "en_to_arabic": {
+     "translation": 0.4525469037978829,
+     "context": 0.3333333333333333,
+     "diacritization": 0.8333333333333334,
+     "pronunciation": null,
+     "synonyms": null,
+     "regional": null,
+     "schema": 0.8333333333333334,
+     "n": 12
+    }
+   }
+  }
+ },
+ "baseline_no_ai": {
+  "der_final_mean": 0.09480026194422478,
+  "homograph_reading_accuracy": 0.4375,
+  "n_homographs": 16
+ },
+ "weights": {
+  "translation": 1.0,
+  "context": 1.0,
+  "diacritization": 1.0,
+  "pronunciation": 1.0,
+  "synonyms": 1.0,
+  "regional": 1.0,
+  "schema": 1.0
+ }
+}

@@ -1,0 +1,9 @@
+{
+  "_readme": "Offline self-test of the harness. No network, no keys. Results are labeled HARNESS SELF-TEST.",
+  "repeats": 2,
+  "seed": 7,
+  "providers": [
+    {"name": "mock_gold", "kind": "mock_gold", "price_per_1m_input_usd": 1.0, "price_per_1m_output_usd": 2.0},
+    {"name": "mock_weak", "kind": "mock_weak", "seed": 1, "price_per_1m_input_usd": 0.5, "price_per_1m_output_usd": 1.0}
+  ]
+}

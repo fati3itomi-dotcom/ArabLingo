@@ -1,0 +1,12 @@
+# never send secrets, local databases or build output into the image
+**/.env
+**/.env.*
+!**/.env.example
+**/*.db
+**/node_modules
+frontend/dist
+**/__pycache__
+**/.pytest_cache
+.venv
+ai_eval/results
+.git

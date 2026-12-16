@@ -1,0 +1,185 @@
+{
+  "_about": "PROTOTYPE DEMONSTRATION DATA — hand-written by the development team so the full result screens can be shown before the AI model is connected. NOT AI output and not expert-verified. Every response built from this file is flagged demo=true and labeled in the UI.",
+  "fixtures": [
+    {
+      "inputs": ["وش", "وش؟"],
+      "target": "en",
+      "data": {
+        "detected_language": "ar", "detected_variety": "glf",
+        "source_vocalized": "وِشْ", "translation": "What? / What is?", "transliteration": "wesh",
+        "msa_equivalent": "ماذا", "msa_equivalent_vocalized": "مَاذَا",
+        "meaning_in_context": "Question word used in Saudi (especially Najdi) and other Gulf dialects to ask 'what'.",
+        "senses": [
+          {"meaning": "Question word: what? (Saudi / Gulf)", "translation": "what", "vocalized": "وِشْ", "is_contextual_choice": true, "regions": ["Saudi Arabia", "Gulf"]},
+          {"meaning": "Face (Egyptian, Levantine; pronounced wishsh)", "translation": "face", "vocalized": "وِشّ", "regions": ["Egypt", "Levant"]}
+        ],
+        "synonyms": [
+          {"word": "إيش", "vocalized": "إِيشْ", "transliteration": "eish", "difference": "Same meaning; common in Hijaz (Jeddah, Makkah) and Yemen."},
+          {"word": "شو", "vocalized": "شُو", "transliteration": "shu", "difference": "Same meaning in Levantine Arabic (Syria, Lebanon, Jordan, Palestine)."},
+          {"word": "ماذا", "vocalized": "مَاذَا", "transliteration": "mādhā", "difference": "Formal MSA equivalent; used in writing and formal speech."}
+        ],
+        "homographs": [
+          {"vocalized": "وِشْ", "transliteration": "wesh", "meaning": "what? (Saudi / Gulf question word)", "pos": "interrogative", "example": "وش تبي؟", "example_translation": "What do you want?", "fits_context": true},
+          {"vocalized": "وِشّ", "transliteration": "wishsh", "meaning": "face (Egyptian / Levantine)", "pos": "noun", "example": "غسلت وشي", "example_translation": "I washed my face.", "fits_context": false}
+        ],
+        "regional_usage": [
+          {"region": "Saudi Arabia (Najd, Riyadh, Qassim)", "variety": "glf", "meaning": "what?", "frequency": "common"},
+          {"region": "Other Gulf (Kuwait, Qatar, Bahrain, UAE)", "variety": "glf", "meaning": "what?", "frequency": "common"},
+          {"region": "Egypt, Levant", "variety": "egy", "meaning": "face (pronounced wishsh)", "frequency": "common"}
+        ],
+        "examples": [
+          {"arabic": "وش رأيك في الفكرة؟", "vocalized": "وِشْ رَأْيَكْ فِي الْفِكْرَة؟", "translation": "What do you think of the idea?", "sense": "what?"},
+          {"arabic": "وش اسمك؟", "vocalized": "وِشْ اسْمَكْ؟", "translation": "What's your name?", "sense": "what?"}
+        ],
+        "clarification": {"needed": false},
+        "confidence": 0.9
+      }
+    },
+    {
+      "inputs": ["وش رأيك في الفكرة", "وش رايك في الفكرة", "وش رأيك بالفكرة"],
+      "target": "en",
+      "data": {
+        "detected_language": "ar", "detected_variety": "glf",
+        "source_vocalized": "وِشْ رَأْيَكْ فِي الْفِكْرَة", "translation": "What do you think of the idea?", "transliteration": "wesh ra'yak fi l-fikra?",
+        "msa_equivalent": "ما رأيك في الفكرة", "msa_equivalent_vocalized": "مَا رَأْيُكَ فِي الْفِكْرَةِ؟",
+        "meaning_in_context": "Asking for someone's opinion about an idea (Saudi / Gulf).",
+        "senses": [{"meaning": "Asking for an opinion", "translation": "What do you think of the idea?", "is_contextual_choice": true}],
+        "synonyms": [
+          {"word": "شو رأيك بالفكرة", "difference": "Levantine phrasing of the same question."},
+          {"word": "إيه رأيك في الفكرة", "difference": "Egyptian phrasing of the same question."}
+        ],
+        "regional_usage": [{"region": "Saudi Arabia / Gulf", "variety": "glf", "meaning": "What do you think of the idea?", "frequency": "common"}],
+        "examples": [{"arabic": "وش رأيك نطلع بكرة؟", "translation": "What do you think about going out tomorrow?"}],
+        "clarification": {"needed": false},
+        "confidence": 0.9
+      }
+    },
+    {
+      "inputs": ["مبسوط"],
+      "target": "en",
+      "data": {
+        "detected_language": "ar", "detected_variety": "glf",
+        "source_vocalized": "مَبْسُوط", "translation": "Happy / pleased", "transliteration": "mabsūṭ",
+        "msa_equivalent": "سعيد", "msa_equivalent_vocalized": "سَعِيدٌ",
+        "meaning_in_context": "In most dialects مبسوط means happy or content. In MSA the same word literally means 'spread out, extended' (passive participle of بَسَطَ).",
+        "senses": [
+          {"meaning": "Happy, pleased, content (dialects)", "translation": "happy", "vocalized": "مَبْسُوط", "is_contextual_choice": true, "regions": ["Gulf", "Levant", "Egypt", "Iraq"]},
+          {"meaning": "Spread out, extended (MSA, literal)", "translation": "spread out", "vocalized": "مَبْسُوطٌ", "regions": ["MSA"]}
+        ],
+        "synonyms": [
+          {"word": "فرحان", "vocalized": "فَرْحَان", "difference": "Emphasizes joy about something specific; very common in dialects."},
+          {"word": "سعيد", "vocalized": "سَعِيد", "difference": "MSA / formal; also used in dialects."},
+          {"word": "مسرور", "vocalized": "مَسْرُور", "difference": "Formal; pleased or delighted."}
+        ],
+        "homographs": [],
+        "regional_usage": [
+          {"region": "Saudi Arabia / Gulf", "variety": "glf", "meaning": "happy, doing well", "frequency": "common"},
+          {"region": "Levant", "variety": "lev", "meaning": "happy, content", "frequency": "common"},
+          {"region": "Egypt", "variety": "egy", "meaning": "happy, content", "frequency": "common"},
+          {"region": "MSA (formal writing)", "variety": "msa", "meaning": "spread out, extended", "frequency": "regional"}
+        ],
+        "examples": [
+          {"arabic": "أنا مبسوط اليوم", "translation": "I'm happy today.", "sense": "happy"},
+          {"arabic": "يده مبسوطة بالخير", "vocalized": "يَدُهُ مَبْسُوطَةٌ بِالْخَيْرِ", "translation": "His hand is open with generosity.", "sense": "spread out (MSA)"}
+        ],
+        "clarification": {"needed": false},
+        "confidence": 0.85
+      }
+    },
+    {
+      "inputs": ["happy", "i am happy", "i'm happy"],
+      "target": "ar",
+      "data": {
+        "detected_language": "en",
+        "translation": "مبسوط", "translation_vocalized": "مَبْسُوط", "transliteration": "mabsūṭ",
+        "msa_equivalent": "سعيد", "msa_equivalent_vocalized": "سَعِيدٌ",
+        "meaning_in_context": "Everyday Saudi / Gulf word for 'happy'. Feminine: مبسوطة (mabsūṭa).",
+        "senses": [{"meaning": "happy, pleased", "translation": "مبسوط", "vocalized": "مَبْسُوط", "is_contextual_choice": true}],
+        "synonyms": [
+          {"word": "فرحان", "vocalized": "فَرْحَان", "difference": "Joyful about something specific."},
+          {"word": "سعيد", "vocalized": "سَعِيد", "difference": "Formal / MSA."}
+        ],
+        "regional_usage": [{"region": "Saudi Arabia / Gulf", "variety": "glf", "meaning": "happy", "frequency": "common"}],
+        "examples": [{"arabic": "أنا مبسوط اليوم", "translation": "I'm happy today."}],
+        "clarification": {"needed": false},
+        "confidence": 0.85
+      }
+    },
+    {
+      "inputs": ["عساك طيب", "عساك بخير"],
+      "target": "en",
+      "data": {
+        "detected_language": "ar", "detected_variety": "glf",
+        "source_vocalized": "عَسَاك طَيِّب", "translation": "Hope you're well", "transliteration": "ʿasāk ṭayyib",
+        "msa_equivalent": "أرجو أن تكون بخير", "msa_equivalent_vocalized": "أَرْجُو أَنْ تَكُونَ بِخَيْرٍ",
+        "meaning_in_context": "A warm Gulf greeting/wish, literally 'may you be well'.",
+        "senses": [{"meaning": "Wishing someone well (greeting)", "translation": "Hope you're well", "is_contextual_choice": true}],
+        "regional_usage": [{"region": "Saudi Arabia / Gulf", "variety": "glf", "meaning": "hope you're well", "frequency": "common"}],
+        "examples": [{"arabic": "هلا والله، عساك طيب؟", "translation": "Hello! Hope you're well?"}],
+        "clarification": {"needed": false},
+        "confidence": 0.85
+      }
+    },
+    {
+      "inputs": ["رفع الطلاب العلم في اليوم الوطني"],
+      "target": "en",
+      "diacritic_lemmas": {"2": "عَلَم"},
+      "msa_diacritic_lemmas": {"2": "عَلَم"},
+      "data": {
+        "detected_language": "ar", "detected_variety": "msa",
+        "translation": "The students raised the flag on National Day.",
+        "msa_equivalent": "رفع الطلاب العلم في اليوم الوطني",
+        "meaning_in_context": "Here العلم is عَلَم (flag): something is raised (رفع) on a national occasion. It is not عِلْم (knowledge).",
+        "homographs": [
+          {"vocalized": "عَلَم", "transliteration": "ʿalam", "meaning": "flag, banner", "pos": "noun", "example": "رفع الطلاب العلم", "example_translation": "The students raised the flag.", "fits_context": true},
+          {"vocalized": "عِلْم", "transliteration": "ʿilm", "meaning": "knowledge, science", "pos": "noun", "example": "طلب العلم فريضة", "example_translation": "Seeking knowledge is a duty.", "fits_context": false},
+          {"vocalized": "عَلِمَ", "transliteration": "ʿalima", "meaning": "he knew, he learned of", "pos": "verb", "example": "علم بالخبر", "example_translation": "He learned of the news.", "fits_context": false},
+          {"vocalized": "عَلَّمَ", "transliteration": "ʿallama", "meaning": "he taught", "pos": "verb", "example": "علم المعلم الطلاب", "example_translation": "The teacher taught the students.", "fits_context": false}
+        ],
+        "clarification": {"needed": false},
+        "confidence": 0.95
+      }
+    },
+    {
+      "inputs": ["قدم الضيف من السفر"],
+      "target": "en",
+      "diacritic_lemmas": {"0": "قَدِم"},
+      "msa_diacritic_lemmas": {"0": "قَدِم"},
+      "data": {
+        "detected_language": "ar", "detected_variety": "msa",
+        "translation": "The guest arrived from his trip.",
+        "msa_equivalent": "قدم الضيف من السفر",
+        "meaning_in_context": "قَدِمَ (arrived) — the guest comes 'from travel'. قَدَّمَ (presented) would need an object, and قَدَم (foot) is a noun.",
+        "homographs": [
+          {"vocalized": "قَدِمَ", "transliteration": "qadima", "meaning": "he arrived", "pos": "verb", "fits_context": true},
+          {"vocalized": "قَدَّمَ", "transliteration": "qaddama", "meaning": "he presented, offered", "pos": "verb", "example": "قدم المدير التقرير", "example_translation": "The manager presented the report.", "fits_context": false},
+          {"vocalized": "قَدَم", "transliteration": "qadam", "meaning": "foot", "pos": "noun", "example": "كسر قدمه", "example_translation": "He broke his foot.", "fits_context": false}
+        ],
+        "clarification": {"needed": false},
+        "confidence": 0.9
+      }
+    },
+    {
+      "inputs": ["العلم"],
+      "target": "en",
+      "data": {
+        "detected_language": "ar", "detected_variety": "msa",
+        "translation": "the flag / knowledge (ambiguous)",
+        "meaning_in_context": "Without a sentence, العلم can be read as الْعَلَم (the flag) or الْعِلْم (knowledge, science).",
+        "homographs": [
+          {"vocalized": "الْعَلَم", "transliteration": "al-ʿalam", "meaning": "the flag", "pos": "noun"},
+          {"vocalized": "الْعِلْم", "transliteration": "al-ʿilm", "meaning": "knowledge, science", "pos": "noun"}
+        ],
+        "clarification": {
+          "needed": true,
+          "question": "Which meaning do you intend? Add a sentence for context, or pick a reading.",
+          "interpretations": [
+            {"reading": "الْعَلَم", "translation": "the flag", "when": "with verbs like raise / wave (رفع، يرفرف)"},
+            {"reading": "الْعِلْم", "translation": "knowledge", "when": "with seek / study (طلب، تعلم)"}
+          ]
+        },
+        "confidence": 0.4
+      }
+    }
+  ]
+}

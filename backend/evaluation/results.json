@@ -1,0 +1,1363 @@
+{
+ "engines": {
+  "camel-bert-msa": {
+   "available": true,
+   "reason": null
+  },
+  "camel-mle-msa": {
+   "available": true,
+   "reason": null
+  },
+  "mishkal": {
+   "available": true,
+   "reason": null
+  },
+  "shakkala": {
+   "available": true,
+   "reason": null
+  },
+  "camel-bert-glf": {
+   "available": true,
+   "reason": null
+  },
+  "camel-bert-egy": {
+   "available": true,
+   "reason": null
+  },
+  "camel-bert-lev": {
+   "available": true,
+   "reason": null
+  },
+  "camel-mle-egy": {
+   "available": true,
+   "reason": null
+  }
+ },
+ "msa": {
+  "camel-bert-msa": {
+   "DER": 0.062,
+   "DER_no_case_ending": 0.046,
+   "WER": 0.255,
+   "WER_no_case_ending": 0.143,
+   "homograph_accuracy": "11/16",
+   "gold_reading_offered": "16/16",
+   "avg_ms_per_sentence": 410,
+   "homograph_errors": 5,
+   "errors_flagged_by_score_tie": 5,
+   "targets_flagged_by_score_tie": 13
+  },
+  "camel-mle-msa": {
+   "DER": 0.147,
+   "DER_no_case_ending": 0.063,
+   "WER": 0.592,
+   "WER_no_case_ending": 0.194,
+   "homograph_accuracy": "9/16",
+   "gold_reading_offered": "16/16",
+   "avg_ms_per_sentence": 100,
+   "homograph_errors": 7,
+   "errors_flagged_by_score_tie": 0,
+   "targets_flagged_by_score_tie": 0
+  },
+  "mishkal": {
+   "DER": 0.116,
+   "DER_no_case_ending": 0.083,
+   "WER": 0.337,
+   "WER_no_case_ending": 0.184,
+   "homograph_accuracy": "10/16",
+   "gold_reading_offered": "16/16",
+   "avg_ms_per_sentence": 53,
+   "homograph_errors": 6,
+   "errors_flagged_by_score_tie": 0,
+   "targets_flagged_by_score_tie": 0
+  },
+  "shakkala": {
+   "DER": 0.118,
+   "DER_no_case_ending": 0.085,
+   "WER": 0.408,
+   "WER_no_case_ending": 0.245,
+   "homograph_accuracy": "8/16",
+   "gold_reading_offered": "8/16",
+   "avg_ms_per_sentence": 905,
+   "homograph_errors": 8,
+   "errors_flagged_by_score_tie": 0,
+   "targets_flagged_by_score_tie": 0
+  }
+ },
+ "items": [
+  {
+   "id": "H01",
+   "group": "homograph",
+   "input": "رفع الطلاب العلم في اليوم الوطني",
+   "gold": "رَفَعَ الطُّلَّابُ الْعَلَمَ فِي الْيَوْمِ الْوَطَنِيِّ",
+   "sense": "عَلَم = flag",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "رَفَعَ الطُلّابُ العِلْمَ فِي اليَوْمِ الوَطَنِيِّ",
+     "der": 0.111,
+     "wer": 0.333,
+     "target_word": "العِلْمَ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "رَفْعِ الطُلّابِ العِلْمِ فِي اليَوْمَ الوَطَنِيِّ",
+     "der": 0.296,
+     "wer": 0.667,
+     "target_word": "العِلْمِ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "رَفْعُ الطُّلَاَّبِ الْعُلْمِ فِي الْيَوْمِ الْوَطَنِيِّ",
+     "der": 0.296,
+     "wer": 0.5,
+     "target_word": "الْعُلْمِ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "رَفْعُ الطَّلَابِ الْعِلْمُ فِي الْيَوْمِ الْوَطْنِيِّ",
+     "der": 0.333,
+     "wer": 0.667,
+     "target_word": "الْعِلْمُ",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H02",
+   "group": "homograph",
+   "input": "طلب العلم فريضة على كل مسلم",
+   "gold": "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+   "sense": "عِلْم = knowledge",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "طَلَبُ العِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "العِلْمِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "طَلَبَ العِلْمِ فَرِيضَةٍ عَلَى كُلِّ مُسْلِمٍ",
+     "der": 0.091,
+     "wer": 0.333,
+     "target_word": "العِلْمِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "طَلَبَ الْعِلْمَ فَرِيضَةً عَلَى كُلّ مُسْلِمٍ",
+     "der": 0.182,
+     "wer": 0.667,
+     "target_word": "الْعِلْمَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "طَلَبُ الْعِلْمُ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+     "der": 0.045,
+     "wer": 0.167,
+     "target_word": "الْعِلْمُ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H03",
+   "group": "homograph",
+   "input": "علم المعلم الطلاب الحساب",
+   "gold": "عَلَّمَ الْمُعَلِّمُ الطُّلَّابَ الْحِسَابَ",
+   "sense": "عَلَّمَ = he taught",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "عَلِمَ المُعَلِّمِ الطُلّابَ الحِسابَ",
+     "der": 0.143,
+     "wer": 0.75,
+     "target_word": "عَلِمَ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "عُلِمَ المُعَلِّمِ الطُلّابِ الحِسابِ",
+     "der": 0.286,
+     "wer": 1.0,
+     "target_word": "عُلِمَ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "عِلْمُ الْمُعَلِّمِ الطَّلَاَّبِ الْحِسَابَ",
+     "der": 0.381,
+     "wer": 0.75,
+     "target_word": "عِلْمُ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "عِلْمَ الْمُعَلِّمُ الطَّلَابُ الْحِسَابُ",
+     "der": 0.286,
+     "wer": 0.75,
+     "target_word": "عِلْمَ",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H04",
+   "group": "homograph",
+   "input": "علم الرجل بالخبر متأخرا",
+   "gold": "عَلِمَ الرَّجُلُ بِالْخَبَرِ مُتَأَخِّرًا",
+   "sense": "عَلِمَ = he knew / learned of",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "عَلِمَ الرَجُلُ بِالخَبَرِ مُتَأَخِّراً",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "عَلِمَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "عُلِمَ الرَجُلَ بِالخَبَر مُتَأَخِّرا",
+     "der": 0.2,
+     "wer": 1.0,
+     "target_word": "عُلِمَ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "عَلِمَ الرَّجُلُ بِالْخَبَرِ مُتَأَخِّرًا",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "عَلِمَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "عِلْمَ الرَّجُلُ بِالْخَبَرِ مُتَأَخِّرًا",
+     "der": 0.1,
+     "wer": 0.25,
+     "target_word": "عِلْمَ",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H05",
+   "group": "homograph",
+   "input": "ذهب محمد إلى السوق",
+   "gold": "ذَهَبَ مُحَمَّدٌ إِلَى السُّوقِ",
+   "sense": "ذَهَبَ = he went",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "ذَهَبَ مُحَمَّد إِلَى السُوقِ",
+     "der": 0.067,
+     "wer": 0.25,
+     "target_word": "ذَهَبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "ذَهَبَ مُحَمَّد إِلَى السُوقِ",
+     "der": 0.067,
+     "wer": 0.25,
+     "target_word": "ذَهَبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "ذَهَبَ مُحَمَّدٌ إِلَى السُّوقِ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "ذَهَبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "ذَهَبَ مُحَمَّدٌ إلَى السُّوقِ",
+     "der": 0.067,
+     "wer": 0.25,
+     "target_word": "ذَهَبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H06",
+   "group": "homograph",
+   "input": "اشترت أمي خاتما من الذهب",
+   "gold": "اشْتَرَتْ أُمِّي خَاتَمًا مِنَ الذَّهَبِ",
+   "sense": "ذَهَب = gold (metal)",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "اِشْتَرَت أُمِّي خاتَماً مِن الذَهَبِ",
+     "der": 0.1,
+     "wer": 0.4,
+     "target_word": "الذَهَبِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "camel-mle-msa": {
+     "text": "اِشْتَرَت أُمِّي خاتَما مِن الذَهَبِ",
+     "der": 0.15,
+     "wer": 0.6,
+     "target_word": "الذَهَبِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "اِشْتَرَتْ أُمِّيُّ خَاتِمًا مِن الذَّهَبِ",
+     "der": 0.2,
+     "wer": 0.8,
+     "target_word": "الذَّهَبِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "اشْتَرَتْ أُمِّي خَاتَمًا مِنْ الذَّهَبِ",
+     "der": 0.05,
+     "wer": 0.2,
+     "target_word": "الذَّهَبِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H07",
+   "group": "homograph",
+   "input": "كتب الطالب الدرس",
+   "gold": "كَتَبَ الطَّالِبُ الدَّرْسَ",
+   "sense": "كَتَبَ = he wrote",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "كَتَبَ الطالِبُ الدَرْسَ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "كَتَبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "camel-mle-msa": {
+     "text": "كَتَبَ الطالِبُ الدَرْسِ",
+     "der": 0.071,
+     "wer": 0.333,
+     "target_word": "كَتَبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "كَتَبَ الطَّالِبُ الدَّرْسَ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "كَتَبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "كَتُبَ الطَّالِبُ الدَّرْسُ",
+     "der": 0.143,
+     "wer": 0.667,
+     "target_word": "كَتُبَ",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H08",
+   "group": "homograph",
+   "input": "قرأت الكتب في المكتبة",
+   "gold": "قَرَأْتُ الْكُتُبَ فِي الْمَكْتَبَةِ",
+   "sense": "كُتُب = books",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "قَرَأْتُ الكُتُبَ فِي المَكْتَبَةِ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "الكُتُبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "camel-mle-msa": {
+     "text": "قَرَأْتُ الكُتُبِ فِي المَكْتَبَةِ",
+     "der": 0.056,
+     "wer": 0.25,
+     "target_word": "الكُتُبِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "قَرَأَتِ الْكُتُبَ فِي الْمَكْتَبَةِ",
+     "der": 0.111,
+     "wer": 0.25,
+     "target_word": "الْكُتُبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "قَرَأْت الْكُتُبَ فِي الْمُكْتَبَةِ",
+     "der": 0.111,
+     "wer": 0.5,
+     "target_word": "الْكُتُبَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H09",
+   "group": "homograph",
+   "input": "قدم الضيف من السفر",
+   "gold": "قَدِمَ الضَّيْفُ مِنَ السَّفَرِ",
+   "sense": "قَدِمَ = he arrived",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "قَدَّمَ الضَيْفُ مِن السَفَرِ",
+     "der": 0.133,
+     "wer": 0.5,
+     "target_word": "قَدَّمَ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "قَدَّمَ الضَيْفُ مِن السَفَرِ",
+     "der": 0.133,
+     "wer": 0.5,
+     "target_word": "قَدَّمَ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "قَدَّمَ الضَّيْفُ مِن السَّفَرِ",
+     "der": 0.133,
+     "wer": 0.5,
+     "target_word": "قَدَّمَ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "قَدَّمَ الضَّيْفُ مِنْ السَّفَرِ",
+     "der": 0.133,
+     "wer": 0.5,
+     "target_word": "قَدَّمَ",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H10",
+   "group": "homograph",
+   "input": "قدم المدير التقرير",
+   "gold": "قَدَّمَ الْمُدِيرُ التَّقْرِيرَ",
+   "sense": "قَدَّمَ = he presented",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "قَدَّمَ المُدِيرُ التَقْرِيرَ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "قَدَّمَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "قَدَّمَ المُدِيرُ التَقْرِيرُ",
+     "der": 0.062,
+     "wer": 0.333,
+     "target_word": "قَدَّمَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "قَدَّمَ الْمُدِيرُ التَّقْريرَ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "قَدَّمَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "قَدَّمَ الْمَدِيرُ التَّقْرِيرُ",
+     "der": 0.125,
+     "wer": 0.667,
+     "target_word": "قَدَّمَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H11",
+   "group": "homograph",
+   "input": "كسر اللاعب قدمه",
+   "gold": "كَسَرَ اللَّاعِبُ قَدَمَهُ",
+   "sense": "قَدَم = foot",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "كَسَرَ اللاعِبُ قَدَمَهُ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "قَدَمَهُ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "كَسْرِ اللاعِبَ قَدَّمَهُ",
+     "der": 0.308,
+     "wer": 1.0,
+     "target_word": "قَدَّمَهُ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "كَسْرُ اللَّاعِبِ قَدَّمَهُ",
+     "der": 0.308,
+     "wer": 1.0,
+     "target_word": "قَدَّمَهُ",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "كَسْرِ اللَّاعِبِ قَدَّمَهُ",
+     "der": 0.308,
+     "wer": 1.0,
+     "target_word": "قَدَّمَهُ",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H12",
+   "group": "homograph",
+   "input": "وقع الطرفان العقد أمس",
+   "gold": "وَقَّعَ الطَّرَفَانِ الْعَقْدَ أَمْسِ",
+   "sense": "عَقْد = contract",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "وَقَعَ الطَرَفانِ العَقْدَ أَمَسّ",
+     "der": 0.167,
+     "wer": 0.5,
+     "target_word": "العَقْدَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "وَقَعَ الطَرَفانِ العَقْدِ أَمْس",
+     "der": 0.167,
+     "wer": 0.75,
+     "target_word": "العَقْدِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "وَقَّعَ الطَّرَفَانِ الْعَقْدَ أَمْس",
+     "der": 0.056,
+     "wer": 0.25,
+     "target_word": "الْعَقْدَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "وَقَعَ الطَّرَفَانُ الْعَقْدُ أَمْسٌ",
+     "der": 0.222,
+     "wer": 1.0,
+     "target_word": "الْعَقْدُ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H13",
+   "group": "homograph",
+   "input": "لبست الفتاة عقدا جميلا",
+   "gold": "لَبِسَتِ الْفَتَاةُ عِقْدًا جَمِيلًا",
+   "sense": "عِقْد = necklace",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "لَبِسَت الفَتاةُ عَقْداً جَمِيلاً",
+     "der": 0.105,
+     "wer": 0.5,
+     "target_word": "عَقْداً",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "لَبِسَت الفَتاةِ عَقْداً جَمِيلاً",
+     "der": 0.158,
+     "wer": 0.75,
+     "target_word": "عَقْداً",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "لِبَسَّتِ الْفَتَاةُ عَقَدَا جَمِيلَا",
+     "der": 0.368,
+     "wer": 0.75,
+     "target_word": "عَقَدَا",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "لَبِسْتِ الْفِتَاةُ عَقْدًا جَمِيلًا",
+     "der": 0.158,
+     "wer": 0.75,
+     "target_word": "عَقْدًا",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H14",
+   "group": "homograph",
+   "input": "الشعر ديوان العرب",
+   "gold": "الشِّعْرُ دِيوَانُ الْعَرَبِ",
+   "sense": "شِعْر = poetry",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "الشِعْرُ دِيوانُ العَرَبِ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "الشِعْرُ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "الشِعْرِ دِيوانِ العَرَبِ",
+     "der": 0.133,
+     "wer": 0.667,
+     "target_word": "الشِعْرِ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "الشِّعْرُ دِيوَانَ الْعَرَبِ",
+     "der": 0.067,
+     "wer": 0.333,
+     "target_word": "الشِّعْرُ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "الشِّعْرُ دِيوَانُ الْعَرَبِ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "الشِّعْرُ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H15",
+   "group": "homograph",
+   "input": "قصت الفتاة شعرها",
+   "gold": "قَصَّتِ الْفَتَاةُ شَعْرَهَا",
+   "sense": "شَعْر = hair",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "قَصَّت الفَتاةُ شِعْرَها",
+     "der": 0.143,
+     "wer": 0.667,
+     "target_word": "شِعْرَها",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "قَصَّت الفَتاةِ شَعْرِها",
+     "der": 0.214,
+     "wer": 1.0,
+     "target_word": "شَعْرِها",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "قَصَّتِ الْفَتَاةُ شَعَرَهَا",
+     "der": 0.071,
+     "wer": 0.333,
+     "target_word": "شَعَرَهَا",
+     "target_correct": false,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "قُصَّتْ الْفِتَاةُ شَعْرَهَا",
+     "der": 0.214,
+     "wer": 0.667,
+     "target_word": "شَعْرَهَا",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "H16",
+   "group": "homograph",
+   "input": "حمل الولد الحقيبة",
+   "gold": "حَمَلَ الْوَلَدُ الْحَقِيبَةَ",
+   "sense": "حَمَلَ = he carried",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "حَمَلَ الوَلَدُ الحَقِيبَةَ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "حَمَلَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": true
+    },
+    "camel-mle-msa": {
+     "text": "حَمَلَ الوَلَد الحَقِيبَةُ",
+     "der": 0.133,
+     "wer": 0.667,
+     "target_word": "حَمَلَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "mishkal": {
+     "text": "حَمَلَ الْوَلَدُ الْحَقِيبَةَ",
+     "der": 0.0,
+     "wer": 0.0,
+     "target_word": "حَمَلَ",
+     "target_correct": true,
+     "gold_in_candidates": true,
+     "flagged_ambiguous": false
+    },
+    "shakkala": {
+     "text": "حَمْلَ الْوَلَدِ الْحَقِيبَةِ",
+     "der": 0.2,
+     "wer": 1.0,
+     "target_word": "حَمْلَ",
+     "target_correct": false,
+     "gold_in_candidates": false,
+     "flagged_ambiguous": false
+    }
+   },
+   "analyzer_has_gold_reading": true
+  },
+  {
+   "id": "M01",
+   "group": "msa",
+   "input": "يعمل المهندسون في المشروع منذ سنتين",
+   "gold": "يَعْمَلُ الْمُهَنْدِسُونَ فِي الْمَشْرُوعِ مُنْذُ سَنَتَيْنِ",
+   "sense": null,
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "يَعْمَل المُهَنْدِسُونَ فِي المَشْرُوعِ مُنْذُ سَنَتَيْنِ",
+     "der": 0.033,
+     "wer": 0.167
+    },
+    "camel-mle-msa": {
+     "text": "يَعْمَل المُهَنْدِسُونَ فِي المَشْرُوعِ مُنْذُ سَنَتَيْنِ",
+     "der": 0.033,
+     "wer": 0.167
+    },
+    "mishkal": {
+     "text": "يَعْمَلُ الْمُهَنْدِسُونَ فِي الْمَشْرُوعِ مُنْذ سِنَّتَيْنِ",
+     "der": 0.1,
+     "wer": 0.333
+    },
+    "shakkala": {
+     "text": "يَعْمَلُ الْمُهَنْدِسُونَ فِي الْمَشْرُوعِ مُنْذُ سَنَتَيْنِ",
+     "der": 0.0,
+     "wer": 0.0
+    }
+   }
+  },
+  {
+   "id": "M02",
+   "group": "msa",
+   "input": "سافرت العائلة إلى الرياض في الصيف",
+   "gold": "سَافَرَتِ الْعَائِلَةُ إِلَى الرِّيَاضِ فِي الصَّيْفِ",
+   "sense": null,
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "سافَرَت العائِلَةُ إِلَى الرِياضِ فِي الصَيْفِ",
+     "der": 0.071,
+     "wer": 0.333
+    },
+    "camel-mle-msa": {
+     "text": "سافَرَت العائِلَةِ إِلَى الرِياضِ فِي الصَيْفِ",
+     "der": 0.107,
+     "wer": 0.5
+    },
+    "mishkal": {
+     "text": "سَافَرَتِ الْعَائِلَةُ إِلَى الرِّيَاضِ فِي الصَّيْفِ",
+     "der": 0.0,
+     "wer": 0.0
+    },
+    "shakkala": {
+     "text": "سَافَرَتْ الْعَائِلَةُ إلَى الرِّيَاضِ فِي الصَّيْفِ",
+     "der": 0.071,
+     "wer": 0.333
+    }
+   }
+  },
+  {
+   "id": "M03",
+   "group": "msa",
+   "input": "هل تستطيع أن تساعدني في ترجمة هذه الرسالة",
+   "gold": "هَلْ تَسْتَطِيعُ أَنْ تُسَاعِدَنِي فِي تَرْجَمَةِ هَذِهِ الرِّسَالَةِ",
+   "sense": null,
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "هَل تَسْتَطِيع أَنَّ تُساعِدنِي فِي تَرْجَمَةِ هٰذِهِ الرِسالَةِ",
+     "der": 0.118,
+     "wer": 0.5
+    },
+    "camel-mle-msa": {
+     "text": "هَل تَسْتَطِيع أَنَّ تُساعِدنِي فِي تَرْجَمَةٍ هٰذِهِ الرِسالَةَ",
+     "der": 0.176,
+     "wer": 0.75
+    },
+    "mishkal": {
+     "text": "هَل تَسْتَطِيعُ أَن تُسَاعِدُنِي فِي تَرْجَمَةِ هَذِه الرِّسَالَةِ",
+     "der": 0.059,
+     "wer": 0.25
+    },
+    "shakkala": {
+     "text": "هَلْ تَسْتَطِيعُ أَنْ تُسَاعِدَنِي فِي تَرْجَمَةِ هَذِهِ الرِّسَالَةِ",
+     "der": 0.0,
+     "wer": 0.0
+    }
+   }
+  },
+  {
+   "id": "M04",
+   "group": "msa",
+   "input": "شرب الطفل الحليب قبل النوم",
+   "gold": "شَرِبَ الطِّفْلُ الْحَلِيبَ قَبْلَ النَّوْمِ",
+   "sense": null,
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "شَرِبَ الطِفْلُ الحَلِيبَ قِبَلَ النَوْمِ",
+     "der": 0.091,
+     "wer": 0.2
+    },
+    "camel-mle-msa": {
+     "text": "شَرِبَ الطِفْلِ الحَلِيبِ قِبَلَ النَوْم",
+     "der": 0.227,
+     "wer": 0.8
+    },
+    "mishkal": {
+     "text": "شُرْبُ الطِّفْلِ الْحَلِيبَ قَبْل النَّوْمِ",
+     "der": 0.227,
+     "wer": 0.6
+    },
+    "shakkala": {
+     "text": "شُرْبُ الطِّفْلِ الْحَلِيبُ قَبْلَ النَّوْمِ",
+     "der": 0.227,
+     "wer": 0.6
+    }
+   }
+  },
+  {
+   "id": "M05",
+   "group": "msa",
+   "input": "تتعلم الطالبات اللغة العربية بسرعة",
+   "gold": "تَتَعَلَّمُ الطَّالِبَاتُ اللُّغَةَ الْعَرَبِيَّةَ بِسُرْعَةٍ",
+   "sense": null,
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "تَتَعَلَّم الطالِباتُ اللُغَةَ العَرَبِيَّةَ بِسُرْعَةٍ",
+     "der": 0.033,
+     "wer": 0.2
+    },
+    "camel-mle-msa": {
+     "text": "تَتَعَلَّم الطالِبات اللُغَةِ العَرَبِيَّةِ بِسُرْعَةٍ",
+     "der": 0.133,
+     "wer": 0.8
+    },
+    "mishkal": {
+     "text": "تَتَعَلَّمُ الطَّالِبَاتُ اللُّغَةَ الْعَرَبِيَّةَ بِسُرْعَةٍ",
+     "der": 0.0,
+     "wer": 0.0
+    },
+    "shakkala": {
+     "text": "تَتَعَلَّمُ الطَّالِبَاتُ اللُّغَةَ الْعَرَبِيَّةَ بِسُرْعَةٍ",
+     "der": 0.0,
+     "wer": 0.0
+    }
+   }
+  },
+  {
+   "id": "M06",
+   "group": "msa",
+   "input": "ذهب الولد إلى المدرسة صباحا",
+   "gold": "ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ صَبَاحًا",
+   "sense": null,
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "ذَهَبَ الوَلَدُ إِلَى المَدْرَسَةِ صَباحاً",
+     "der": 0.0,
+     "wer": 0.0
+    },
+    "camel-mle-msa": {
+     "text": "ذَهَبَ الوَلَد إِلَى المَدْرَسَةِ صَباحاً",
+     "der": 0.043,
+     "wer": 0.2
+    },
+    "mishkal": {
+     "text": "ذَهَبَ الْوَلَدُ إِلَى الْمَدْرَسَةِ صَبَاحًا",
+     "der": 0.0,
+     "wer": 0.0
+    },
+    "shakkala": {
+     "text": "ذَهَبَ الْوَلَدُ إلَى الْمَدْرَسَةِ صَبَاحًا",
+     "der": 0.043,
+     "wer": 0.2
+    }
+   }
+  }
+ ],
+ "dialect": [
+  {
+   "id": "D01",
+   "dialect": "Saudi / Gulf",
+   "text": "وش رأيك في الفكرة",
+   "msa": "مَا رَأْيُكَ فِي الْفِكْرَةِ؟",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "وش رَأْيَكَ فِي الفِكْرَةِ",
+     "unknown_tokens": [
+      "وش"
+     ]
+    },
+    "camel-bert-glf": {
+     "text": "وش رأيك في الفكرة",
+     "unknown_tokens": []
+    },
+    "camel-bert-egy": {
+     "text": "وِشّ رَأْيك فِي الفِكْرَة",
+     "unknown_tokens": []
+    },
+    "camel-bert-lev": {
+     "text": "وش رأيك في الفكرة",
+     "unknown_tokens": []
+    },
+    "camel-mle-egy": {
+     "text": "وِشّ رَأْيَك فِي الفِكْرَة",
+     "unknown_tokens": []
+    },
+    "mishkal": {
+     "text": "وَشِّ رَأْيَكَ فِي الْفِكْرَةِ",
+     "unknown_tokens": []
+    }
+   },
+   "dialect_id": [
+    {
+     "label": "RIY",
+     "city": "Riyadh",
+     "country": "Saudi Arabia",
+     "variety": "glf",
+     "variety_label": "Gulf (incl. Saudi)",
+     "score": 0.9998
+    },
+    {
+     "label": "JED",
+     "city": "Jeddah",
+     "country": "Saudi Arabia",
+     "variety": "glf",
+     "variety_label": "Gulf (incl. Saudi)",
+     "score": 0.0001
+    },
+    {
+     "label": "JER",
+     "city": "Jerusalem",
+     "country": "Palestine",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.0
+    }
+   ]
+  },
+  {
+   "id": "D02",
+   "dialect": "Saudi / Gulf",
+   "text": "أبغى أروح السوق بكرة",
+   "msa": "أُرِيدُ أَنْ أَذْهَبَ إِلَى السُّوقِ غَدًا",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "أَبْغِي أَرُوح السُوقَ بَكْرَةً",
+     "unknown_tokens": []
+    },
+    "camel-bert-glf": {
+     "text": "ابغي اروح السوق بكرة",
+     "unknown_tokens": []
+    },
+    "camel-bert-egy": {
+     "text": "أَبْغِي اَرُوح السُّوق بُكْرَة",
+     "unknown_tokens": []
+    },
+    "camel-bert-lev": {
+     "text": "أبغى اروح السوق بكرة",
+     "unknown_tokens": []
+    },
+    "camel-mle-egy": {
+     "text": "أَبْغِي اَرُوح السُّوق بُكْرَة",
+     "unknown_tokens": []
+    },
+    "mishkal": {
+     "text": "أَبَغَى أَرُوحُ السُّوقَ بِكُرَةٍ",
+     "unknown_tokens": []
+    }
+   },
+   "dialect_id": [
+    {
+     "label": "RIY",
+     "city": "Riyadh",
+     "country": "Saudi Arabia",
+     "variety": "glf",
+     "variety_label": "Gulf (incl. Saudi)",
+     "score": 0.4859
+    },
+    {
+     "label": "ASW",
+     "city": "Aswan",
+     "country": "Egypt",
+     "variety": "egy",
+     "variety_label": "Egyptian",
+     "score": 0.2354
+    },
+    {
+     "label": "MUS",
+     "city": "Muscat",
+     "country": "Oman",
+     "variety": "glf",
+     "variety_label": "Gulf (incl. Saudi)",
+     "score": 0.1218
+    }
+   ]
+  },
+  {
+   "id": "D03",
+   "dialect": "Saudi / Gulf",
+   "text": "والله مبسوط اليوم",
+   "msa": "وَاللَّهِ أَنَا سَعِيدٌ الْيَوْمَ",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "وَاللّٰه مَبْسُوطٌ اليَوْمَ",
+     "unknown_tokens": []
+    },
+    "camel-bert-glf": {
+     "text": "والله مبسوط اليوم",
+     "unknown_tokens": []
+    },
+    "camel-bert-egy": {
+     "text": "وَاللَّه مَبْسُوط اليَوم",
+     "unknown_tokens": []
+    },
+    "camel-bert-lev": {
+     "text": "والله مبسوط اليوم",
+     "unknown_tokens": []
+    },
+    "camel-mle-egy": {
+     "text": "وَاللَّه مَبْسُوط اليَوم",
+     "unknown_tokens": []
+    },
+    "mishkal": {
+     "text": "وَاللهُ مَبْسُوطُ الْيَوْمِ",
+     "unknown_tokens": []
+    }
+   },
+   "dialect_id": [
+    {
+     "label": "DOH",
+     "city": "Doha",
+     "country": "Qatar",
+     "variety": "glf",
+     "variety_label": "Gulf (incl. Saudi)",
+     "score": 0.9371
+    },
+    {
+     "label": "JER",
+     "city": "Jerusalem",
+     "country": "Palestine",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.0241
+    },
+    {
+     "label": "JED",
+     "city": "Jeddah",
+     "country": "Saudi Arabia",
+     "variety": "glf",
+     "variety_label": "Gulf (incl. Saudi)",
+     "score": 0.0149
+    }
+   ]
+  },
+  {
+   "id": "D04",
+   "dialect": "Egyptian",
+   "text": "إزيك عامل إيه النهارده",
+   "msa": "كَيْفَ حَالُكَ؟ مَاذَا تَفْعَلُ الْيَوْمَ؟",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "إزيك عامَلَ إِيه النهارده",
+     "unknown_tokens": [
+      "إزيك",
+      "النهارده"
+     ]
+    },
+    "camel-bert-glf": {
+     "text": "إزيك عامل ايه النهارده",
+     "unknown_tokens": []
+    },
+    "camel-bert-egy": {
+     "text": "ازيك عامِل أَيَّة النَّهارْدَه",
+     "unknown_tokens": []
+    },
+    "camel-bert-lev": {
+     "text": "ازيك عامل اية النهارده",
+     "unknown_tokens": []
+    },
+    "camel-mle-egy": {
+     "text": "اِزَّيَّك عامِل أَيه النَّهارْدَه",
+     "unknown_tokens": []
+    },
+    "mishkal": {
+     "text": "إزيك عَامَلَ إيه النهارده",
+     "unknown_tokens": []
+    }
+   },
+   "dialect_id": [
+    {
+     "label": "ALX",
+     "city": "Alexandria",
+     "country": "Egypt",
+     "variety": "egy",
+     "variety_label": "Egyptian",
+     "score": 0.5216
+    },
+    {
+     "label": "CAI",
+     "city": "Cairo",
+     "country": "Egypt",
+     "variety": "egy",
+     "variety_label": "Egyptian",
+     "score": 0.4736
+    },
+    {
+     "label": "ASW",
+     "city": "Aswan",
+     "country": "Egypt",
+     "variety": "egy",
+     "variety_label": "Egyptian",
+     "score": 0.0049
+    }
+   ]
+  },
+  {
+   "id": "D05",
+   "dialect": "Levantine",
+   "text": "شو بدك تاكل اليوم",
+   "msa": "مَاذَا تُرِيدُ أَنْ تَأْكُلَ الْيَوْمَ؟",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "شُو بِدَكّ تَأْكُل اليَوْمَ",
+     "unknown_tokens": []
+    },
+    "camel-bert-glf": {
+     "text": "شو بدك تأكل اليوم",
+     "unknown_tokens": []
+    },
+    "camel-bert-egy": {
+     "text": "شُو بُدّكَ تاكُل اليَوم",
+     "unknown_tokens": []
+    },
+    "camel-bert-lev": {
+     "text": "شو بدك تاكل اليوم",
+     "unknown_tokens": []
+    },
+    "camel-mle-egy": {
+     "text": "شُو بُدّكَ تاكُل اليَوم",
+     "unknown_tokens": []
+    },
+    "mishkal": {
+     "text": "شَوِّ بِدَكِّ تاكل الْيَوْمَ",
+     "unknown_tokens": []
+    }
+   },
+   "dialect_id": [
+    {
+     "label": "DAM",
+     "city": "Damascus",
+     "country": "Syria",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.9418
+    },
+    {
+     "label": "JER",
+     "city": "Jerusalem",
+     "country": "Palestine",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.0307
+    },
+    {
+     "label": "BEI",
+     "city": "Beirut",
+     "country": "Lebanon",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.0123
+    }
+   ]
+  },
+  {
+   "id": "D06",
+   "dialect": "Levantine",
+   "text": "كيفك شو الأخبار",
+   "msa": "كَيْفَ حَالُكَ؟ مَا الْأَخْبَارُ؟",
+   "outputs": {
+    "camel-bert-msa": {
+     "text": "كيفك شُو الأَخْبارُ",
+     "unknown_tokens": [
+      "كيفك"
+     ]
+    },
+    "camel-bert-glf": {
+     "text": "كيفك شو الاخبار",
+     "unknown_tokens": []
+    },
+    "camel-bert-egy": {
+     "text": "كَيفك شُو الأَخْبار",
+     "unknown_tokens": []
+    },
+    "camel-bert-lev": {
+     "text": "كيفك شو الاخبار",
+     "unknown_tokens": []
+    },
+    "camel-mle-egy": {
+     "text": "كَيفَك شُو الاَخْبار",
+     "unknown_tokens": []
+    },
+    "mishkal": {
+     "text": "كَيَّفَكَ شَوِّ الْأَخْبَارَ",
+     "unknown_tokens": []
+    }
+   },
+   "dialect_id": [
+    {
+     "label": "DAM",
+     "city": "Damascus",
+     "country": "Syria",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.5197
+    },
+    {
+     "label": "BEI",
+     "city": "Beirut",
+     "country": "Lebanon",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.3442
+    },
+    {
+     "label": "JER",
+     "city": "Jerusalem",
+     "country": "Palestine",
+     "variety": "lev",
+     "variety_label": "Levantine",
+     "score": 0.0891
+    }
+   ]
+  }
+ ],
+ "generated": "2026-12-16 15:27",
+ "analyzer_gold_reading_coverage": "16/16",
+ "dialect_id": {
+  "items": 28,
+  "model_only_correct": 10,
+  "rule_correct": 28,
+  "note": "In-sample: the dialect word list was written while looking at this test set."
+ }
+}

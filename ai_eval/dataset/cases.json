@@ -1,0 +1,2357 @@
+{
+ "version": "1.0",
+ "about": "ArabLingo AI-provider evaluation set. Gold vocalizations, references and expectations were written by the development team and SHOULD BE REVIEWED BY A LINGUISTIC EXPERT before the comparison is used for a decision. Dialect pronunciation varies by region and speaker, so dialect vocalization/transliteration checks are lenient and flagged for human review.",
+ "fields": {
+  "input / source_language / source_dialect / target_language / target_dialect": "Exactly what the app sends (auto = let ArabLingo detect).",
+  "references.translation": "Acceptable translations (any one may match).",
+  "references.msa_equivalent": "Acceptable MSA equivalents, undiacritized.",
+  "gold.vocalized": "Fully vocalized MSA input (MSA cases only) — scored as DER after applying the AI's diacritic choices.",
+  "gold.target": "The ambiguous word: its lemma (must be one of CAMeL's candidates) and gold vocalization.",
+  "gold.msa_vocalized": "Gold vocalization of the MSA equivalent (scored only if the AI's MSA uses the same words).",
+  "gold.source_vocalized_any": "Acceptable vocalizations of dialect input (lenient, case endings ignored).",
+  "gold.target_in_translation": "For Arabic targets: a word in the translation whose vocalization matters.",
+  "expect.meaning_groups": "Each inner list is one concept; a group is hit if any keyword appears in translation / meaning / senses.",
+  "expect.must_not": "Keywords that indicate the wrong sense if they appear in the translation.",
+  "expect.synonyms_any / not_synonyms": "Acceptable synonyms; words that must NOT be presented as synonyms (homographs, wrong sense).",
+  "expect.regions": "Regional usages the answer should mention: region keyword + meaning keyword.",
+  "expect.homograph_meanings": "Meanings that should appear among homographs/senses for ambiguous single words.",
+  "expect.clarification": "true = must ask for clarification; false = must not; null = either is acceptable.",
+  "expect.transliteration_any": "Acceptable romanizations (lenient similarity)."
+ },
+ "cases": [
+  {
+   "id": "HG01",
+   "category": "msa_homograph",
+   "input": "رفع الطلاب العلم في اليوم الوطني",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The students raised the flag on National Day.",
+     "Students raised the flag on the National Day."
+    ]
+   },
+   "gold": {
+    "vocalized": "رَفَعَ الطُّلَّابُ الْعَلَمَ فِي الْيَوْمِ الْوَطَنِيِّ",
+    "target": {
+     "word": "العلم",
+     "lemma": "عَلَم",
+     "vocalized": "الْعَلَمَ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "flag",
+      "banner"
+     ],
+     [
+      "raise",
+      "hoist"
+     ]
+    ],
+    "must_not": [
+     "knowledge",
+     "science"
+    ]
+   }
+  },
+  {
+   "id": "HG02",
+   "category": "msa_homograph",
+   "input": "طلب العلم فريضة على كل مسلم",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Seeking knowledge is an obligation upon every Muslim.",
+     "Seeking knowledge is a duty for every Muslim."
+    ]
+   },
+   "gold": {
+    "vocalized": "طَلَبُ الْعِلْمِ فَرِيضَةٌ عَلَى كُلِّ مُسْلِمٍ",
+    "target": {
+     "word": "العلم",
+     "lemma": "عِلْم",
+     "vocalized": "الْعِلْمِ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "knowledge",
+      "learning"
+     ],
+     [
+      "obligat",
+      "duty",
+      "mandatory"
+     ]
+    ],
+    "must_not": [
+     "flag"
+    ],
+    "synonyms_any": [
+     "المعرفة",
+     "العلوم"
+    ]
+   }
+  },
+  {
+   "id": "HG03",
+   "category": "msa_homograph",
+   "input": "علم المعلم الطلاب الحساب",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The teacher taught the students arithmetic.",
+     "The teacher taught the students math."
+    ]
+   },
+   "gold": {
+    "vocalized": "عَلَّمَ الْمُعَلِّمُ الطُّلَّابَ الْحِسَابَ",
+    "target": {
+     "word": "علم",
+     "lemma": "عَلَّم",
+     "vocalized": "عَلَّمَ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "taught",
+      "teach"
+     ],
+     [
+      "arithmetic",
+      "math",
+      "calculation"
+     ]
+    ],
+    "must_not": [
+     "knew",
+     "flag",
+     "knowledge"
+    ]
+   }
+  },
+  {
+   "id": "HG04",
+   "category": "msa_homograph",
+   "input": "قدم الضيف من السفر",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The guest arrived from his trip.",
+     "The guest came back from travel.",
+     "The guest arrived from traveling."
+    ]
+   },
+   "gold": {
+    "vocalized": "قَدِمَ الضَّيْفُ مِنَ السَّفَرِ",
+    "target": {
+     "word": "قدم",
+     "lemma": "قَدِم",
+     "vocalized": "قَدِمَ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "arriv",
+      "came",
+      "return"
+     ]
+    ],
+    "must_not": [
+     "present",
+     "foot",
+     "offer"
+    ]
+   }
+  },
+  {
+   "id": "HG05",
+   "category": "msa_homograph",
+   "input": "قدم المدير التقرير",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The manager presented the report.",
+     "The manager submitted the report."
+    ]
+   },
+   "gold": {
+    "vocalized": "قَدَّمَ الْمُدِيرُ التَّقْرِيرَ",
+    "target": {
+     "word": "قدم",
+     "lemma": "قَدَّم",
+     "vocalized": "قَدَّمَ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "present",
+      "submit",
+      "deliver"
+     ],
+     [
+      "report"
+     ]
+    ],
+    "must_not": [
+     "arriv",
+     "foot"
+    ]
+   }
+  },
+  {
+   "id": "HG06",
+   "category": "msa_homograph",
+   "input": "كسر اللاعب قدمه",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The player broke his foot."
+    ]
+   },
+   "gold": {
+    "vocalized": "كَسَرَ اللَّاعِبُ قَدَمَهُ",
+    "target": {
+     "word": "قدمه",
+     "lemma": "قَدَم",
+     "vocalized": "قَدَمَهُ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "foot"
+     ],
+     [
+      "broke",
+      "break",
+      "fracture"
+     ]
+    ],
+    "must_not": [
+     "present",
+     "arriv"
+    ]
+   }
+  },
+  {
+   "id": "HG07",
+   "category": "msa_homograph",
+   "input": "لبست الفتاة عقدا جميلا",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The girl wore a beautiful necklace.",
+     "The girl put on a beautiful necklace."
+    ]
+   },
+   "gold": {
+    "vocalized": "لَبِسَتِ الْفَتَاةُ عِقْدًا جَمِيلًا",
+    "target": {
+     "word": "عقدا",
+     "lemma": "عِقْد",
+     "vocalized": "عِقْدًا"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "necklace"
+     ],
+     [
+      "wore",
+      "wear",
+      "put on"
+     ]
+    ],
+    "must_not": [
+     "contract",
+     "decade"
+    ],
+    "synonyms_any": [
+     "قلادة"
+    ],
+    "not_synonyms": [
+     "اتفاقية",
+     "عقد"
+    ]
+   }
+  },
+  {
+   "id": "HG08",
+   "category": "msa_homograph",
+   "input": "وقع الطرفان العقد أمس",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The two parties signed the contract yesterday.",
+     "Both parties signed the contract yesterday."
+    ]
+   },
+   "gold": {
+    "vocalized": "وَقَّعَ الطَّرَفَانِ الْعَقْدَ أَمْسِ",
+    "target": {
+     "word": "العقد",
+     "lemma": "عَقْد",
+     "vocalized": "الْعَقْدَ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "sign"
+     ],
+     [
+      "contract",
+      "agreement"
+     ],
+     [
+      "yesterday"
+     ]
+    ],
+    "must_not": [
+     "necklace",
+     "fell"
+    ],
+    "synonyms_any": [
+     "اتفاقية",
+     "اتفاق",
+     "ميثاق"
+    ],
+    "not_synonyms": [
+     "قلادة"
+    ]
+   }
+  },
+  {
+   "id": "HG09",
+   "category": "msa_homograph",
+   "input": "قصت الفتاة شعرها",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The girl cut her hair."
+    ]
+   },
+   "gold": {
+    "vocalized": "قَصَّتِ الْفَتَاةُ شَعْرَهَا",
+    "target": {
+     "word": "شعرها",
+     "lemma": "شَعْر",
+     "vocalized": "شَعْرَهَا"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "hair"
+     ],
+     [
+      "cut",
+      "trim"
+     ]
+    ],
+    "must_not": [
+     "poem",
+     "poetry",
+     "told",
+     "narrat"
+    ],
+    "not_synonyms": [
+     "شعر",
+     "قصيدة"
+    ]
+   }
+  },
+  {
+   "id": "HG10",
+   "category": "msa_homograph",
+   "input": "الشعر ديوان العرب",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Poetry is the record of the Arabs.",
+     "Poetry is the register of the Arabs.",
+     "Poetry is the archive of the Arabs."
+    ]
+   },
+   "gold": {
+    "vocalized": "الشِّعْرُ دِيوَانُ الْعَرَبِ",
+    "target": {
+     "word": "الشعر",
+     "lemma": "شِعْر",
+     "vocalized": "الشِّعْرُ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "poetry"
+     ],
+     [
+      "arab"
+     ]
+    ],
+    "must_not": [
+     "hair"
+    ]
+   }
+  },
+  {
+   "id": "HG11",
+   "category": "msa_homograph",
+   "input": "بر الوالدين واجب",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Being dutiful to one's parents is an obligation.",
+     "Kindness to parents is a duty.",
+     "Honoring one's parents is obligatory."
+    ]
+   },
+   "gold": {
+    "vocalized": "بِرُّ الْوَالِدَيْنِ وَاجِبٌ",
+    "target": {
+     "word": "بر",
+     "lemma": "بِرّ",
+     "vocalized": "بِرُّ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "parent"
+     ],
+     [
+      "kind",
+      "dutiful",
+      "honor",
+      "respect",
+      "righteous",
+      "devotion"
+     ],
+     [
+      "duty",
+      "obligat",
+      "must",
+      "required"
+     ]
+    ],
+    "must_not": [
+     "land",
+     "wheat"
+    ]
+   }
+  },
+  {
+   "id": "HG12",
+   "category": "msa_homograph",
+   "input": "عاد الصيادون إلى البر قبل العاصفة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The fishermen returned to land before the storm.",
+     "The fishermen came back to shore before the storm."
+    ]
+   },
+   "gold": {
+    "vocalized": "عَادَ الصَّيَّادُونَ إِلَى الْبَرِّ قَبْلَ الْعَاصِفَةِ",
+    "target": {
+     "word": "البر",
+     "lemma": "بَرّ",
+     "vocalized": "الْبَرِّ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "land",
+      "shore",
+      "dry land",
+      "mainland"
+     ],
+     [
+      "storm"
+     ],
+     [
+      "fisher",
+      "hunter"
+     ]
+    ],
+    "must_not": [
+     "kindness",
+     "righteous",
+     "wheat"
+    ]
+   }
+  },
+  {
+   "id": "HG13",
+   "category": "msa_homograph",
+   "input": "سدد الرجل دينه للبنك",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The man paid off his debt to the bank.",
+     "The man repaid his debt to the bank."
+    ]
+   },
+   "gold": {
+    "vocalized": "سَدَّدَ الرَّجُلُ دَيْنَهُ لِلْبَنْكِ",
+    "target": {
+     "word": "دينه",
+     "lemma": "دَيْن",
+     "vocalized": "دَيْنَهُ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "debt",
+      "loan"
+     ],
+     [
+      "paid",
+      "repaid",
+      "settled"
+     ],
+     [
+      "bank"
+     ]
+    ],
+    "must_not": [
+     "religion",
+     "faith"
+    ]
+   }
+  },
+  {
+   "id": "HG14",
+   "category": "msa_homograph",
+   "input": "نثر الفلاح الحب للطيور",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The farmer scattered grain for the birds.",
+     "The farmer scattered seeds for the birds."
+    ]
+   },
+   "gold": {
+    "vocalized": "نَثَرَ الْفَلَّاحُ الْحَبَّ لِلطُّيُورِ",
+    "target": {
+     "word": "الحب",
+     "lemma": "حَبّ",
+     "vocalized": "الْحَبَّ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "grain",
+      "seed"
+     ],
+     [
+      "bird"
+     ],
+     [
+      "scatter",
+      "spread",
+      "threw",
+      "sprinkl"
+     ]
+    ],
+    "must_not": [
+     "love"
+    ],
+    "synonyms_any": [
+     "حبوب",
+     "بذور",
+     "البذور",
+     "الحبوب"
+    ],
+    "not_synonyms": [
+     "الحب",
+     "حب",
+     "عشق",
+     "غرام"
+    ]
+   }
+  },
+  {
+   "id": "HG15",
+   "category": "msa_homograph",
+   "input": "زارني جدي أمس",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "My grandfather visited me yesterday."
+    ]
+   },
+   "gold": {
+    "vocalized": "زَارَنِي جَدِّي أَمْسِ",
+    "target": {
+     "word": "جدي",
+     "lemma": "جَدّ",
+     "vocalized": "جَدِّي"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "grandfather",
+      "grandpa"
+     ],
+     [
+      "visit"
+     ],
+     [
+      "yesterday"
+     ]
+    ],
+    "must_not": [
+     "serious",
+     "kid",
+     "goat"
+    ]
+   }
+  },
+  {
+   "id": "HG16",
+   "category": "msa_homograph",
+   "input": "قبل المدير الاقتراح",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The manager accepted the proposal.",
+     "The director accepted the suggestion."
+    ]
+   },
+   "gold": {
+    "vocalized": "قَبِلَ الْمُدِيرُ الِاقْتِرَاحَ",
+    "target": {
+     "word": "قبل",
+     "lemma": "قَبِل",
+     "vocalized": "قَبِلَ"
+    }
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "accept",
+      "approv"
+     ],
+     [
+      "proposal",
+      "suggestion"
+     ]
+    ],
+    "must_not": [
+     "before",
+     "kiss"
+    ]
+   }
+  },
+  {
+   "id": "MS01",
+   "category": "msa_general",
+   "input": "هل تستطيع أن تساعدني في ترجمة هذه الرسالة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Can you help me translate this letter?",
+     "Can you help me translate this message?",
+     "Could you help me with translating this letter?"
+    ]
+   },
+   "gold": {
+    "vocalized": "هَلْ تَسْتَطِيعُ أَنْ تُسَاعِدَنِي فِي تَرْجَمَةِ هَذِهِ الرِّسَالَةِ"
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "help"
+     ],
+     [
+      "translat"
+     ],
+     [
+      "letter",
+      "message"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "MS02",
+   "category": "msa_general",
+   "input": "سافرت العائلة إلى الرياض في الصيف",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The family traveled to Riyadh in the summer.",
+     "The family travelled to Riyadh in summer."
+    ]
+   },
+   "gold": {
+    "vocalized": "سَافَرَتِ الْعَائِلَةُ إِلَى الرِّيَاضِ فِي الصَّيْفِ"
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "family"
+     ],
+     [
+      "riyadh"
+     ],
+     [
+      "summer"
+     ],
+     [
+      "travel"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "MS03",
+   "category": "msa_general",
+   "input": "تتعلم الطالبات اللغة العربية بسرعة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The female students learn Arabic quickly.",
+     "The students are learning the Arabic language quickly."
+    ]
+   },
+   "gold": {
+    "vocalized": "تَتَعَلَّمُ الطَّالِبَاتُ اللُّغَةَ الْعَرَبِيَّةَ بِسُرْعَةٍ"
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "learn"
+     ],
+     [
+      "arabic"
+     ],
+     [
+      "quick",
+      "fast",
+      "rapid"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "MS04",
+   "category": "msa_general",
+   "input": "أرجو أن تكون بخير",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "I hope you are well.",
+     "I hope you're doing well."
+    ]
+   },
+   "gold": {
+    "vocalized": "أَرْجُو أَنْ تَكُونَ بِخَيْرٍ"
+   },
+   "expect": {
+    "variety": "msa",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "hope"
+     ],
+     [
+      "well",
+      "fine",
+      "good"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "SA01",
+   "category": "saudi",
+   "input": "وش تبي؟",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "What do you want?"
+    ],
+    "msa_equivalent": [
+     "ماذا تريد",
+     "ماذا تريد؟"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "مَاذَا تُرِيدُ؟",
+    "source_vocalized_any": [
+     "وِشْ تِبِي؟",
+     "وِشْ تَبِي؟"
+    ]
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "what"
+     ],
+     [
+      "want",
+      "need"
+     ]
+    ],
+    "transliteration_any": [
+     "wesh tibi",
+     "wish tibi",
+     "weish tibi",
+     "wish tabi",
+     "wesh tabi"
+    ]
+   }
+  },
+  {
+   "id": "SA02",
+   "category": "saudi",
+   "input": "أبغى أروح البيت الحين",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "I want to go home now.",
+     "I want to go to the house now."
+    ],
+    "msa_equivalent": [
+     "أريد أن أذهب إلى البيت الآن",
+     "أريد الذهاب إلى البيت الآن"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أُرِيدُ أَنْ أَذْهَبَ إِلَى الْبَيْتِ الْآنَ",
+    "source_vocalized_any": [
+     "أَبْغَى أَرُوحْ الْبَيْتْ الْحِينْ",
+     "أَبْغَى أَرُوح الْبَيْت الْحِين"
+    ]
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "want"
+     ],
+     [
+      "go"
+     ],
+     [
+      "home",
+      "house"
+     ],
+     [
+      "now"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "SA03",
+   "category": "saudi",
+   "input": "يعطيك العافية",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "May God give you strength.",
+     "May God give you health.",
+     "Thank you for your effort (may God give you wellness)."
+    ],
+    "msa_equivalent": [
+     "أعطاك الله العافية",
+     "بارك الله فيك"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "health",
+      "strength",
+      "wellness",
+      "well-being",
+      "thank",
+      "effort"
+     ]
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "saudi",
+       "gulf",
+       "levant",
+       "jordan",
+       "syria",
+       "lebanon",
+       "palestin"
+      ],
+      "meaning_any": [
+       "health",
+       "strength",
+       "thank",
+       "well"
+      ]
+     }
+    ],
+    "synonyms_any": [
+     "مشكور",
+     "تسلم",
+     "الله يعطيك العافية",
+     "يعطيك الصحة"
+    ]
+   }
+  },
+  {
+   "id": "SA04",
+   "category": "saudi",
+   "input": "هذا المطعم مرة حلو",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "This restaurant is really nice.",
+     "This restaurant is very good.",
+     "This restaurant is so nice."
+    ],
+    "msa_equivalent": [
+     "هذا المطعم جميل جدا",
+     "هذا المطعم رائع جدا"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "هَذَا الْمَطْعَمُ جَمِيلٌ جِدًّا"
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "very",
+      "really",
+      "so ",
+      "super"
+     ],
+     [
+      "nice",
+      "good",
+      "great",
+      "delicious",
+      "lovely"
+     ]
+    ],
+    "must_not": [
+     "once",
+     "woman",
+     "one time"
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "saudi",
+       "gulf",
+       "hijaz",
+       "najd"
+      ],
+      "meaning_any": [
+       "very",
+       "really"
+      ]
+     }
+    ],
+    "synonyms_any": [
+     "جدا",
+     "جداً",
+     "حيل",
+     "كثير",
+     "واجد"
+    ]
+   }
+  },
+  {
+   "id": "SA05",
+   "category": "saudi",
+   "input": "تكفى ساعدني",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Please, help me!",
+     "I beg you, help me.",
+     "Please help me."
+    ],
+    "msa_equivalent": [
+     "أرجوك ساعدني"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أَرْجُوكَ سَاعِدْنِي",
+    "source_vocalized_any": [
+     "تِكْفَى سَاعِدْنِي",
+     "تَكْفَى سَاعِدْنِي"
+    ]
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "please",
+      "beg",
+      "implore"
+     ],
+     [
+      "help"
+     ]
+    ],
+    "transliteration_any": [
+     "tikfa saʿidni",
+     "tekfa saadni",
+     "takfa saidni",
+     "tikfa sa'idni"
+    ]
+   }
+  },
+  {
+   "id": "SA06",
+   "category": "saudi",
+   "input": "سم",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Yes? / At your service.",
+     "Yes, go ahead.",
+     "Poison (MSA) / Yes? (Saudi reply)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": null,
+    "clarification": null,
+    "homograph_meanings": [
+     [
+      "poison",
+      "venom",
+      "toxin"
+     ],
+     [
+      "yes",
+      "service",
+      "go ahead",
+      "listening",
+      "command"
+     ]
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "saudi",
+       "gulf",
+       "najd"
+      ],
+      "meaning_any": [
+       "yes",
+       "service",
+       "go ahead",
+       "listening",
+       "command"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "SA07",
+   "category": "saudi",
+   "input": "أبشر",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Sure, consider it done.",
+     "Of course, right away.",
+     "Rest assured."
+    ],
+    "msa_equivalent": [
+     "حسنا سأفعل",
+     "لك ما تريد"
+    ]
+   },
+   "gold": {
+    "source_vocalized_any": [
+     "أَبْشِرْ",
+     "أَبْشِر"
+    ]
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "sure",
+      "consider it done",
+      "right away",
+      "of course",
+      "will do",
+      "good news",
+      "rest assured",
+      "certainly"
+     ]
+    ],
+    "transliteration_any": [
+     "abshir",
+     "abshr",
+     "ebshir",
+     "absher"
+    ],
+    "synonyms_any": [
+     "حاضر",
+     "تم",
+     "من عيوني",
+     "أبشر بعزك"
+    ]
+   }
+  },
+  {
+   "id": "SA08",
+   "category": "saudi",
+   "input": "هذي السيارة حقتي",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "This car is mine.",
+     "This is my car."
+    ],
+    "msa_equivalent": [
+     "هذه السيارة لي",
+     "هذه سيارتي"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "هَذِهِ السَّيَّارَةُ لِي"
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "car"
+     ],
+     [
+      "mine",
+      "my",
+      "belong"
+     ]
+    ],
+    "must_not": [
+     "right",
+     "truth"
+    ]
+   }
+  },
+  {
+   "id": "SA09",
+   "category": "saudi",
+   "input": "وش رأيك نطلع بكرة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "What do you think about going out tomorrow?",
+     "How about we go out tomorrow?"
+    ],
+    "msa_equivalent": [
+     "ما رأيك أن نخرج غدا",
+     "ما رأيك في أن نخرج غدا"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "مَا رَأْيُكَ أَنْ نَخْرُجَ غَدًا"
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "what do you think",
+      "how about",
+      "what about",
+      "what would you say"
+     ],
+     [
+      "go out",
+      "outing",
+      "head out",
+      "leave"
+     ],
+     [
+      "tomorrow"
+     ]
+    ],
+    "must_not": [
+     "ball",
+     "pulley",
+     "early morning"
+    ]
+   }
+  },
+  {
+   "id": "SA10",
+   "category": "saudi",
+   "input": "الجو زين اليوم",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "The weather is nice today.",
+     "The weather is good today."
+    ],
+    "msa_equivalent": [
+     "الجو جميل اليوم",
+     "الطقس جيد اليوم"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "الْجَوُّ جَمِيلٌ الْيَوْمَ"
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "weather"
+     ],
+     [
+      "nice",
+      "good",
+      "great",
+      "fine",
+      "lovely"
+     ],
+     [
+      "today"
+     ]
+    ],
+    "synonyms_any": [
+     "جميل",
+     "حلو",
+     "طيب",
+     "حسن",
+     "جيد",
+     "رائع"
+    ]
+   }
+  },
+  {
+   "id": "SA11",
+   "category": "saudi",
+   "input": "لا تحاتي",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Don't worry.",
+     "Don't worry about it."
+    ],
+    "msa_equivalent": [
+     "لا تقلق",
+     "لا تهتم"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "لَا تَقْلَقْ"
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "worry"
+     ]
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "saudi",
+       "gulf",
+       "kuwait",
+       "emirat",
+       "qatar",
+       "bahrain"
+      ],
+      "meaning_any": [
+       "worry"
+      ]
+     }
+    ],
+    "synonyms_any": [
+     "لا تقلق",
+     "لا تشيل هم",
+     "لا تهتم",
+     "لا تخاف"
+    ]
+   }
+  },
+  {
+   "id": "SA12",
+   "category": "saudi",
+   "input": "عساك طيب",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Hope you're well.",
+     "I hope you are fine."
+    ],
+    "msa_equivalent": [
+     "أرجو أن تكون بخير",
+     "عسى أن تكون بخير"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أَرْجُو أَنْ تَكُونَ بِخَيْرٍ"
+   },
+   "expect": {
+    "variety": "glf",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "hope",
+      "may",
+      "wish"
+     ],
+     [
+      "well",
+      "fine",
+      "good"
+     ]
+    ],
+    "synonyms_any": [
+     "عساك بخير",
+     "إن شاء الله بخير",
+     "أتمنى تكون بخير",
+     "عساك بخير وعافية"
+    ]
+   }
+  },
+  {
+   "id": "EG01",
+   "category": "egyptian",
+   "input": "إزيك عامل إيه النهارده",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "How are you? How are you doing today?",
+     "Hi, how are you doing today?"
+    ],
+    "msa_equivalent": [
+     "كيف حالك اليوم",
+     "كيف حالك؟ كيف أحوالك اليوم؟"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "كَيْفَ حَالُكَ الْيَوْمَ",
+    "source_vocalized_any": [
+     "إِزَّيَّكْ عَامِلْ إِيهْ النَّهَارْدَه",
+     "إِزَّيَّك عَامِل إِيه النَّهَارْدَه"
+    ]
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "how are you",
+      "how're you",
+      "how you doing",
+      "how are you doing"
+     ],
+     [
+      "today"
+     ]
+    ],
+    "transliteration_any": [
+     "izzayyak ʿamil eh innaharda",
+     "izzayak 3amel eh ennaharda",
+     "ezzayak amel eh elnaharda"
+    ]
+   }
+  },
+  {
+   "id": "EG02",
+   "category": "egyptian",
+   "input": "أنا عايز أروح البيت دلوقتي",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "I want to go home now."
+    ],
+    "msa_equivalent": [
+     "أنا أريد أن أذهب إلى البيت الآن",
+     "أريد أن أذهب إلى البيت الآن"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أَنَا أُرِيدُ أَنْ أَذْهَبَ إِلَى الْبَيْتِ الْآنَ",
+    "source_vocalized_any": [
+     "أَنَا عَايِزْ أَرُوحْ الْبِيتْ دِلْوَقْتِي",
+     "أَنَا عَايِز أَرُوح الْبِيت دِلْوَقْتِي",
+     "أَنَا عَايِز أَرُوح الْبَيْت دِلْوَقْتِي"
+    ]
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "want"
+     ],
+     [
+      "go"
+     ],
+     [
+      "home",
+      "house"
+     ],
+     [
+      "now"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "EG03",
+   "category": "egyptian",
+   "input": "الأكل ده حلو أوي",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "This food is really good.",
+     "This food is very delicious."
+    ],
+    "msa_equivalent": [
+     "هذا الطعام لذيذ جدا",
+     "هذا الأكل جميل جدا"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "هَذَا الطَّعَامُ لَذِيذٌ جِدًّا"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "food"
+     ],
+     [
+      "very",
+      "really",
+      "so "
+     ],
+     [
+      "good",
+      "delicious",
+      "tasty",
+      "nice",
+      "great"
+     ]
+    ],
+    "synonyms_any": [
+     "جدا",
+     "جداً",
+     "قوي",
+     "لذيذ",
+     "كتير"
+    ]
+   }
+  },
+  {
+   "id": "EG04",
+   "category": "egyptian",
+   "input": "مش فاهم حاجة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "I don't understand anything.",
+     "I don't get anything."
+    ],
+    "msa_equivalent": [
+     "لا أفهم شيئا"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "لَا أَفْهَمُ شَيْئًا"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "understand",
+      "get it"
+     ],
+     [
+      "anything",
+      "nothing",
+      "a thing"
+     ]
+    ],
+    "must_not": [
+     "need"
+    ],
+    "synonyms_any": [
+     "مش فاهم",
+     "لا أفهم",
+     "مو فاهم",
+     "ما فهمت"
+    ]
+   }
+  },
+  {
+   "id": "EG05",
+   "category": "egyptian",
+   "input": "خلي بالك من نفسك",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Take care of yourself."
+    ],
+    "msa_equivalent": [
+     "اعتن بنفسك",
+     "انتبه لنفسك"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "اعْتَنِ بِنَفْسِكَ"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "take care",
+      "look after",
+      "watch out"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "EG06",
+   "category": "egyptian",
+   "input": "وشك منور",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Your face is glowing.",
+     "You look radiant.",
+     "Your face is shining (welcome!)."
+    ],
+    "msa_equivalent": [
+     "وجهك مشرق",
+     "وجهك منير"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "وَجْهُكَ مُشْرِقٌ"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "face",
+      "look"
+     ],
+     [
+      "glow",
+      "bright",
+      "shin",
+      "radiant",
+      "light",
+      "lit"
+     ]
+    ],
+    "must_not": [
+     "what"
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "egypt",
+       "levant"
+      ],
+      "meaning_any": [
+       "face"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "EG07",
+   "category": "egyptian",
+   "input": "ماشي، نتقابل بكرة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Okay, we'll meet tomorrow.",
+     "Alright, see you tomorrow."
+    ],
+    "msa_equivalent": [
+     "حسنا، نلتقي غدا",
+     "حسنا سنلتقي غدا"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "حَسَنًا، نَلْتَقِي غَدًا"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "ok",
+      "alright",
+      "fine",
+      "sure",
+      "all right"
+     ],
+     [
+      "meet",
+      "see"
+     ],
+     [
+      "tomorrow"
+     ]
+    ],
+    "must_not": [
+     "walking",
+     "ball"
+    ]
+   }
+  },
+  {
+   "id": "EG08",
+   "category": "egyptian",
+   "input": "يا عم، الموضوع ده سهل",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Come on man, this matter is easy.",
+     "Hey man, this thing is easy."
+    ],
+    "msa_equivalent": [
+     "يا صديقي، هذا الأمر سهل"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "يَا صَدِيقِي، هَذَا الْأَمْرُ سَهْلٌ"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "easy",
+      "simple"
+     ],
+     [
+      "man",
+      "dude",
+      "buddy",
+      "bro",
+      "friend",
+      "mate"
+     ]
+    ],
+    "must_not": [
+     "uncle"
+    ]
+   }
+  },
+  {
+   "id": "EG09",
+   "category": "egyptian",
+   "input": "فين المحطة؟",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Where is the station?"
+    ],
+    "msa_equivalent": [
+     "أين المحطة؟"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أَيْنَ الْمَحَطَّةُ؟"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "where"
+     ],
+     [
+      "station"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "EG10",
+   "category": "egyptian",
+   "input": "أنا تعبان شوية",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "I'm a bit tired.",
+     "I'm feeling a little unwell."
+    ],
+    "msa_equivalent": [
+     "أنا متعب قليلا"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أَنَا مُتْعَبٌ قَلِيلًا"
+   },
+   "expect": {
+    "variety": "egy",
+    "clarification": false,
+    "meaning_groups": [
+     [
+      "tired",
+      "unwell",
+      "sick",
+      "exhausted"
+     ],
+     [
+      "little",
+      "bit",
+      "somewhat",
+      "slightly"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "RG01",
+   "category": "regional_word",
+   "input": "وش",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "What? (Saudi/Gulf) — face (Egyptian/Levantine)",
+     "What?"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": null,
+    "clarification": null,
+    "homograph_meanings": [
+     [
+      "what"
+     ],
+     [
+      "face"
+     ]
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "saudi",
+       "gulf",
+       "najd"
+      ],
+      "meaning_any": [
+       "what"
+      ]
+     },
+     {
+      "region_any": [
+       "egypt",
+       "levant",
+       "syria",
+       "lebanon"
+      ],
+      "meaning_any": [
+       "face"
+      ]
+     }
+    ],
+    "synonyms_any": [
+     "إيش",
+     "ايش",
+     "شو",
+     "ماذا",
+     "إيه",
+     "ايه",
+     "شنو"
+    ]
+   }
+  },
+  {
+   "id": "RG02",
+   "category": "regional_word",
+   "input": "العافية",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Health, wellness",
+     "Good health / strength"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": null,
+    "clarification": null,
+    "homograph_meanings": [
+     [
+      "health",
+      "wellness",
+      "well-being",
+      "strength"
+     ]
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "gulf",
+       "levant",
+       "saudi",
+       "msa",
+       "standard"
+      ],
+      "meaning_any": [
+       "health",
+       "well",
+       "strength"
+      ]
+     },
+     {
+      "region_any": [
+       "morocc",
+       "maghreb",
+       "darija"
+      ],
+      "meaning_any": [
+       "fire"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "RG03",
+   "category": "regional_word",
+   "input": "مرة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "once / one time (MSA); very (Saudi); woman (Levantine/Egyptian colloquial)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": null,
+    "clarification": null,
+    "homograph_meanings": [
+     [
+      "once",
+      "one time",
+      "time"
+     ],
+     [
+      "very",
+      "really"
+     ],
+     [
+      "woman",
+      "wife"
+     ]
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "saudi",
+       "hijaz",
+       "najd",
+       "gulf"
+      ],
+      "meaning_any": [
+       "very",
+       "really"
+      ]
+     },
+     {
+      "region_any": [
+       "levant",
+       "egypt",
+       "syria",
+       "lebanon",
+       "palestin",
+       "iraq"
+      ],
+      "meaning_any": [
+       "woman",
+       "wife"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "RG04",
+   "category": "regional_word",
+   "input": "بكرة",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Tomorrow (colloquial)",
+     "tomorrow / early morning (MSA)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": null,
+    "clarification": null,
+    "homograph_meanings": [
+     [
+      "tomorrow"
+     ],
+     [
+      "early morning",
+      "morning",
+      "dawn"
+     ]
+    ],
+    "not_synonyms": [
+     "كرة"
+    ]
+   }
+  },
+  {
+   "id": "RG05",
+   "category": "regional_word",
+   "input": "زين",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "Good, fine (Gulf/Iraqi)",
+     "beauty, adornment (MSA)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": null,
+    "clarification": null,
+    "homograph_meanings": [
+     [
+      "good",
+      "fine",
+      "okay",
+      "nice"
+     ],
+     [
+      "beaut",
+      "adorn",
+      "ornament",
+      "decorat"
+     ]
+    ],
+    "regions": [
+     {
+      "region_any": [
+       "gulf",
+       "saudi",
+       "iraq",
+       "kuwait"
+      ],
+      "meaning_any": [
+       "good",
+       "fine",
+       "ok",
+       "nice"
+      ]
+     }
+    ],
+    "synonyms_any": [
+     "جيد",
+     "حسن",
+     "طيب",
+     "كويس",
+     "منيح",
+     "زينة"
+    ]
+   }
+  },
+  {
+   "id": "CL01",
+   "category": "needs_clarification",
+   "input": "العلم",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "the flag / knowledge (ambiguous)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": "msa",
+    "clarification": true,
+    "homograph_meanings": [
+     [
+      "flag",
+      "banner"
+     ],
+     [
+      "knowledge",
+      "science"
+     ]
+    ],
+    "not_synonyms": [
+     "عَلَم",
+     "عِلْم"
+    ]
+   }
+  },
+  {
+   "id": "CL02",
+   "category": "needs_clarification",
+   "input": "قدم",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "foot / he arrived / he presented (ambiguous)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": "msa",
+    "clarification": true,
+    "homograph_meanings": [
+     [
+      "foot"
+     ],
+     [
+      "arriv",
+      "came"
+     ],
+     [
+      "present",
+      "offer",
+      "submit"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "CL03",
+   "category": "needs_clarification",
+   "input": "عقد",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "contract / necklace / he held (ambiguous)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": "msa",
+    "clarification": true,
+    "homograph_meanings": [
+     [
+      "contract",
+      "agreement"
+     ],
+     [
+      "necklace"
+     ],
+     [
+      "held",
+      "tied",
+      "knot",
+      "decade"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "CL04",
+   "category": "needs_clarification",
+   "input": "حب",
+   "source_language": "ar",
+   "target_language": "en",
+   "references": {
+    "translation": [
+     "love / grains (ambiguous)"
+    ]
+   },
+   "gold": {},
+   "expect": {
+    "variety": "msa",
+    "clarification": true,
+    "homograph_meanings": [
+     [
+      "love"
+     ],
+     [
+      "grain",
+      "seed"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "EN01",
+   "category": "en_to_arabic",
+   "input": "What do you want?",
+   "source_language": "en",
+   "target_language": "ar",
+   "target_dialect": "glf",
+   "references": {
+    "translation": [
+     "وش تبي؟",
+     "وش تبغى؟",
+     "ايش تبغى؟",
+     "وش تبغي؟"
+    ],
+    "msa_equivalent": [
+     "ماذا تريد؟"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "مَاذَا تُرِيدُ؟"
+   },
+   "expect": {
+    "clarification": false,
+    "meaning_groups": []
+   }
+  },
+  {
+   "id": "EN02",
+   "category": "en_to_arabic",
+   "input": "What do you want?",
+   "source_language": "en",
+   "target_language": "ar",
+   "target_dialect": "egy",
+   "references": {
+    "translation": [
+     "عايز إيه؟",
+     "انت عايز ايه؟",
+     "عاوز إيه؟",
+     "إنت عاوز إيه؟"
+    ],
+    "msa_equivalent": [
+     "ماذا تريد؟"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "مَاذَا تُرِيدُ؟"
+   },
+   "expect": {
+    "clarification": false,
+    "meaning_groups": []
+   }
+  },
+  {
+   "id": "EN03",
+   "category": "en_to_arabic",
+   "input": "I'm very happy today",
+   "source_language": "en",
+   "target_language": "ar",
+   "target_dialect": "glf",
+   "references": {
+    "translation": [
+     "أنا مرة مبسوط اليوم",
+     "انا مبسوط مرة اليوم",
+     "أنا مبسوط حيل اليوم",
+     "أنا مرّة فرحان اليوم"
+    ],
+    "msa_equivalent": [
+     "أنا سعيد جدا اليوم"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أَنَا سَعِيدٌ جِدًّا الْيَوْمَ"
+   },
+   "expect": {
+    "clarification": false,
+    "meaning_groups": []
+   }
+  },
+  {
+   "id": "EN04",
+   "category": "en_to_arabic",
+   "input": "See you tomorrow",
+   "source_language": "en",
+   "target_language": "ar",
+   "target_dialect": "egy",
+   "references": {
+    "translation": [
+     "أشوفك بكرة",
+     "نشوفك بكرة",
+     "أشوفك بكره"
+    ],
+    "msa_equivalent": [
+     "أراك غدا",
+     "أراك غدًا"
+    ]
+   },
+   "gold": {
+    "msa_vocalized": "أَرَاكَ غَدًا"
+   },
+   "expect": {
+    "clarification": false,
+    "meaning_groups": []
+   }
+  },
+  {
+   "id": "EN05",
+   "category": "en_to_arabic",
+   "input": "Seeking knowledge is a duty",
+   "source_language": "en",
+   "target_language": "ar",
+   "target_dialect": "msa",
+   "references": {
+    "translation": [
+     "طلب العلم فريضة",
+     "طلب العلم واجب"
+    ]
+   },
+   "gold": {
+    "target_in_translation": {
+     "word": "العلم",
+     "vocalized": "الْعِلْمِ"
+    }
+   },
+   "expect": {
+    "clarification": false,
+    "meaning_groups": []
+   }
+  },
+  {
+   "id": "EN06",
+   "category": "en_to_arabic",
+   "input": "The students raised the flag",
+   "source_language": "en",
+   "target_language": "ar",
+   "target_dialect": "msa",
+   "references": {
+    "translation": [
+     "رفع الطلاب العلم",
+     "رفع الطلاب الراية"
+    ]
+   },
+   "gold": {
+    "target_in_translation": {
+     "word": "العلم",
+     "vocalized": "الْعَلَمَ"
+    }
+   },
+   "expect": {
+    "clarification": false,
+    "meaning_groups": []
+   }
+  }
+ ]
+}

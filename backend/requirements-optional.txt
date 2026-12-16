@@ -1,0 +1,8 @@
+# Optional: Shakkala as a third diacritization engine (evaluation / comparison only; ENABLE_SHAKKALA=1)
+# Shakkala pins TensorFlow 2.9 (Python <=3.10); with newer Python install it without deps:
+#   pip install tensorflow-cpu tf_keras nltk
+#   pip install --no-deps shakkala==1.7
+# and run with TF_USE_LEGACY_KERAS=1
+tensorflow-cpu>=2.16
+tf_keras>=2.16
+nltk>=3.8

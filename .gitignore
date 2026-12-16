@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.pyc
+node_modules/
+frontend/dist/
+# secrets — never commit
+.env
+.env.*
+*.env
+!.env.example
+!**/.env.example
+backend/.env
+backend/*.db
+backend/test_*.db
+.pytest_cache/
+ai_eval/results/*
+!ai_eval/results/selftest/

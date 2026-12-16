@@ -1,0 +1,76 @@
+{
+  "_readme": "Copy to providers.json and fill in. NEVER put API keys here: put the NAME of an environment variable in api_key_env and export the key in your shell. Prices: copy from each provider's pricing page on the day of the run (USD per 1M tokens).",
+  "repeats": 3,
+  "seed": 7,
+  "providers": [
+    {
+      "name": "provider_a",
+      "kind": "openai_compatible",
+      "base_url": "https://api.example-provider-a.com/v1",
+      "model": "MODEL-NAME-A",
+      "api_key_env": "ARABLINGO_EVAL_KEY_A",
+      "temperature": 0,
+      "max_output_tokens": 2500,
+      "max_tokens_param": "max_tokens",
+      "json_mode": true,
+      "timeout_seconds": 90,
+      "max_retries": 2,
+      "price_per_1m_input_usd": null,
+      "price_per_1m_output_usd": null
+    },
+    {
+      "name": "claude_haiku_5_5",
+      "kind": "anthropic",
+      "base_url": "https://api.anthropic.com",
+      "model": "claude-haiku-5-5",
+      "api_key_env": "ANTHROPIC_API_KEY",
+      "api_version": "2026-10-21",
+      "_note_temperature": "Claude Haiku 5.5 rejects temperature/top_p/top_k: do not add them",
+      "extra_body": {
+        "output_config": {
+          "effort": "low"
+        }
+      },
+      "max_output_tokens": 4000,
+      "timeout_seconds": 90,
+      "max_retries": 2,
+      "price_per_1m_input_usd": 0.1,
+      "price_per_1m_output_usd": 0.5
+    }
+  ],
+  "_other_kinds": {
+    "arablingo_http": {
+      "name": "our_service",
+      "kind": "arablingo_http",
+      "base_url": "https://ai.your-company.com/arablingo",
+      "api_key_env": "ARABLINGO_EVAL_KEY_OURS",
+      "timeout_seconds": 90,
+      "price_per_request_usd": null
+    },
+    "openrouter_free": {
+      "name": "openrouter_free",
+      "kind": "openai_compatible",
+      "base_url": "https://openrouter.ai/api/v1",
+      "model": "<a :free model id verified with app.ai.openrouter_check>",
+      "api_key_env": "AI_API_KEY",
+      "temperature": 0,
+      "max_output_tokens": 1800,
+      "json_mode": false,
+      "timeout_seconds": 180,
+      "max_retries": 0,
+      "extra_body": {
+        "provider": {
+          "max_price": {
+            "prompt": 0,
+            "completion": 0,
+            "request": 0,
+            "image": 0
+          }
+        }
+      },
+      "price_per_1m_input_usd": 0,
+      "price_per_1m_output_usd": 0,
+      "_note": "json_mode is false because nvidia/nemotron-3-ultra-550b-a55b:free does not support response_format (replies are still parsed and scored). Free tier: ~50 requests/day without purchased credits. Run with --repeats 1 and split the 57 cases over two days with --cases."
+    }
+  }
+}

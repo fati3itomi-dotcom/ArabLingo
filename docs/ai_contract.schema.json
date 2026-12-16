@@ -1,0 +1,2488 @@
+{
+ "TranslateRequest": {
+  "$defs": {
+   "CandidateReading": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "diac": {
+      "title": "Diac",
+      "type": "string"
+     },
+     "lemma": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Lemma"
+     },
+     "pos": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pos"
+     },
+     "gloss": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Gloss"
+     },
+     "sources": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "diac"
+    ],
+    "title": "CandidateReading",
+    "type": "object"
+   },
+   "DialectEvidence": {
+    "properties": {
+     "variety": {
+      "title": "Variety",
+      "type": "string"
+     },
+     "variety_score": {
+      "title": "Variety Score",
+      "type": "number"
+     },
+     "low_confidence": {
+      "title": "Low Confidence",
+      "type": "boolean"
+     },
+     "top": {
+      "default": [],
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Top",
+      "type": "array"
+     },
+     "user_override": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "User Override"
+     }
+    },
+    "required": [
+     "variety",
+     "variety_score",
+     "low_confidence"
+    ],
+    "title": "DialectEvidence",
+    "type": "object"
+   },
+   "LinguisticContext": {
+    "description": "Computed by ArabLingo before calling the AI.",
+    "properties": {
+     "script": {
+      "enum": [
+       "arabic",
+       "latin",
+       "mixed",
+       "other"
+      ],
+      "title": "Script",
+      "type": "string"
+     },
+     "dialect": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/DialectEvidence"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "tokens": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/TokenEvidence"
+      },
+      "title": "Tokens",
+      "type": "array"
+     }
+    },
+    "required": [
+     "script"
+    ],
+    "title": "LinguisticContext",
+    "type": "object"
+   },
+   "TokenEvidence": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "word": {
+      "title": "Word",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "confident",
+       "ambiguous",
+       "engines_disagree",
+       "unknown_word"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "engine_choice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Engine Choice"
+     },
+     "candidates": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/CandidateReading"
+      },
+      "title": "Candidates",
+      "type": "array"
+     }
+    },
+    "required": [
+     "index",
+     "word",
+     "status"
+    ],
+    "title": "TokenEvidence",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "text": {
+    "title": "Text",
+    "type": "string"
+   },
+   "input_method": {
+    "default": "text",
+    "enum": [
+     "text",
+     "voice",
+     "image",
+     "handwriting"
+    ],
+    "title": "Input Method",
+    "type": "string"
+   },
+   "source_language": {
+    "default": "auto",
+    "title": "Source Language",
+    "type": "string"
+   },
+   "source_dialect": {
+    "default": "auto",
+    "title": "Source Dialect",
+    "type": "string"
+   },
+   "target_language": {
+    "default": "en",
+    "title": "Target Language",
+    "type": "string"
+   },
+   "target_dialect": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Target Dialect"
+   },
+   "ui_language": {
+    "default": "en",
+    "enum": [
+     "ar",
+     "en"
+    ],
+    "title": "Ui Language",
+    "type": "string"
+   },
+   "context": {
+    "$ref": "#/$defs/LinguisticContext"
+   }
+  },
+  "required": [
+   "text",
+   "context"
+  ],
+  "title": "TranslateRequest",
+  "type": "object"
+ },
+ "AITranslation": {
+  "$defs": {
+   "Clarification": {
+    "properties": {
+     "needed": {
+      "default": false,
+      "title": "Needed",
+      "type": "boolean"
+     },
+     "question": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Question"
+     },
+     "interpretations": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Interpretation"
+      },
+      "title": "Interpretations",
+      "type": "array"
+     }
+    },
+    "title": "Clarification",
+    "type": "object"
+   },
+   "DiacriticChoice": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "candidate_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Candidate Id"
+     },
+     "diac": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Diac"
+     },
+     "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "index",
+     "confidence"
+    ],
+    "title": "DiacriticChoice",
+    "type": "object"
+   },
+   "Example": {
+    "properties": {
+     "arabic": {
+      "title": "Arabic",
+      "type": "string"
+     },
+     "vocalized": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Vocalized"
+     },
+     "translation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Translation"
+     },
+     "sense": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sense"
+     }
+    },
+    "required": [
+     "arabic"
+    ],
+    "title": "Example",
+    "type": "object"
+   },
+   "Homograph": {
+    "description": "Same (or nearly same) letters, different pronunciation and meaning — NOT a synonym.",
+    "properties": {
+     "vocalized": {
+      "title": "Vocalized",
+      "type": "string"
+     },
+     "transliteration": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Transliteration"
+     },
+     "meaning": {
+      "title": "Meaning",
+      "type": "string"
+     },
+     "pos": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pos"
+     },
+     "example": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Example"
+     },
+     "example_translation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Example Translation"
+     },
+     "fits_context": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Fits Context"
+     }
+    },
+    "required": [
+     "vocalized",
+     "meaning"
+    ],
+    "title": "Homograph",
+    "type": "object"
+   },
+   "Interpretation": {
+    "properties": {
+     "reading": {
+      "title": "Reading",
+      "type": "string"
+     },
+     "translation": {
+      "title": "Translation",
+      "type": "string"
+     },
+     "when": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "When"
+     }
+    },
+    "required": [
+     "reading",
+     "translation"
+    ],
+    "title": "Interpretation",
+    "type": "object"
+   },
+   "RegionalUsage": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "variety": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Variety"
+     },
+     "meaning": {
+      "title": "Meaning",
+      "type": "string"
+     },
+     "frequency": {
+      "default": "unknown",
+      "enum": [
+       "common",
+       "regional",
+       "rare",
+       "unknown"
+      ],
+      "title": "Frequency",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "meaning"
+    ],
+    "title": "RegionalUsage",
+    "type": "object"
+   },
+   "Sense": {
+    "properties": {
+     "meaning": {
+      "title": "Meaning",
+      "type": "string"
+     },
+     "translation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Translation"
+     },
+     "vocalized": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Vocalized"
+     },
+     "is_contextual_choice": {
+      "default": false,
+      "title": "Is Contextual Choice",
+      "type": "boolean"
+     },
+     "regions": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Regions",
+      "type": "array"
+     }
+    },
+    "required": [
+     "meaning"
+    ],
+    "title": "Sense",
+    "type": "object"
+   },
+   "Synonym": {
+    "properties": {
+     "word": {
+      "title": "Word",
+      "type": "string"
+     },
+     "vocalized": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Vocalized"
+     },
+     "transliteration": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Transliteration"
+     },
+     "difference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Difference"
+     }
+    },
+    "required": [
+     "word"
+    ],
+    "title": "Synonym",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "detected_language": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Detected Language"
+   },
+   "detected_variety": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Detected Variety"
+   },
+   "source_vocalized": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Source Vocalized"
+   },
+   "translation": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Translation"
+   },
+   "translation_vocalized": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Translation Vocalized"
+   },
+   "transliteration": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Transliteration"
+   },
+   "msa_equivalent": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Msa Equivalent"
+   },
+   "msa_equivalent_vocalized": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Msa Equivalent Vocalized"
+   },
+   "meaning_in_context": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Meaning In Context"
+   },
+   "senses": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Sense"
+    },
+    "title": "Senses",
+    "type": "array"
+   },
+   "synonyms": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Synonym"
+    },
+    "title": "Synonyms",
+    "type": "array"
+   },
+   "homographs": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Homograph"
+    },
+    "title": "Homographs",
+    "type": "array"
+   },
+   "regional_usage": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/RegionalUsage"
+    },
+    "title": "Regional Usage",
+    "type": "array"
+   },
+   "examples": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Example"
+    },
+    "title": "Examples",
+    "type": "array"
+   },
+   "diacritic_choices": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/DiacriticChoice"
+    },
+    "title": "Diacritic Choices",
+    "type": "array"
+   },
+   "msa_diacritic_choices": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/DiacriticChoice"
+    },
+    "title": "Msa Diacritic Choices",
+    "type": "array"
+   },
+   "clarification": {
+    "$ref": "#/$defs/Clarification",
+    "default": {
+     "needed": false,
+     "question": null,
+     "interpretations": []
+    }
+   },
+   "confidence": {
+    "anyOf": [
+     {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Confidence"
+   },
+   "notes": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Notes"
+   }
+  },
+  "title": "AITranslation",
+  "type": "object"
+ },
+ "WordDetailsRequest": {
+  "$defs": {
+   "CandidateReading": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "diac": {
+      "title": "Diac",
+      "type": "string"
+     },
+     "lemma": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Lemma"
+     },
+     "pos": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pos"
+     },
+     "gloss": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Gloss"
+     },
+     "sources": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "diac"
+    ],
+    "title": "CandidateReading",
+    "type": "object"
+   },
+   "DialectEvidence": {
+    "properties": {
+     "variety": {
+      "title": "Variety",
+      "type": "string"
+     },
+     "variety_score": {
+      "title": "Variety Score",
+      "type": "number"
+     },
+     "low_confidence": {
+      "title": "Low Confidence",
+      "type": "boolean"
+     },
+     "top": {
+      "default": [],
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Top",
+      "type": "array"
+     },
+     "user_override": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "User Override"
+     }
+    },
+    "required": [
+     "variety",
+     "variety_score",
+     "low_confidence"
+    ],
+    "title": "DialectEvidence",
+    "type": "object"
+   },
+   "LinguisticContext": {
+    "description": "Computed by ArabLingo before calling the AI.",
+    "properties": {
+     "script": {
+      "enum": [
+       "arabic",
+       "latin",
+       "mixed",
+       "other"
+      ],
+      "title": "Script",
+      "type": "string"
+     },
+     "dialect": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/DialectEvidence"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "tokens": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/TokenEvidence"
+      },
+      "title": "Tokens",
+      "type": "array"
+     }
+    },
+    "required": [
+     "script"
+    ],
+    "title": "LinguisticContext",
+    "type": "object"
+   },
+   "TokenEvidence": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "word": {
+      "title": "Word",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "confident",
+       "ambiguous",
+       "engines_disagree",
+       "unknown_word"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "engine_choice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Engine Choice"
+     },
+     "candidates": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/CandidateReading"
+      },
+      "title": "Candidates",
+      "type": "array"
+     }
+    },
+    "required": [
+     "index",
+     "word",
+     "status"
+    ],
+    "title": "TokenEvidence",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "word": {
+    "title": "Word",
+    "type": "string"
+   },
+   "sentence": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Sentence"
+   },
+   "dialect": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Dialect"
+   },
+   "target_language": {
+    "default": "en",
+    "title": "Target Language",
+    "type": "string"
+   },
+   "ui_language": {
+    "default": "en",
+    "enum": [
+     "ar",
+     "en"
+    ],
+    "title": "Ui Language",
+    "type": "string"
+   },
+   "context": {
+    "$ref": "#/$defs/LinguisticContext"
+   }
+  },
+  "required": [
+   "word",
+   "context"
+  ],
+  "title": "WordDetailsRequest",
+  "type": "object"
+ },
+ "AIWordDetails": {
+  "$defs": {
+   "Clarification": {
+    "properties": {
+     "needed": {
+      "default": false,
+      "title": "Needed",
+      "type": "boolean"
+     },
+     "question": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Question"
+     },
+     "interpretations": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Interpretation"
+      },
+      "title": "Interpretations",
+      "type": "array"
+     }
+    },
+    "title": "Clarification",
+    "type": "object"
+   },
+   "DiacriticChoice": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "candidate_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Candidate Id"
+     },
+     "diac": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Diac"
+     },
+     "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "index",
+     "confidence"
+    ],
+    "title": "DiacriticChoice",
+    "type": "object"
+   },
+   "Example": {
+    "properties": {
+     "arabic": {
+      "title": "Arabic",
+      "type": "string"
+     },
+     "vocalized": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Vocalized"
+     },
+     "translation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Translation"
+     },
+     "sense": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Sense"
+     }
+    },
+    "required": [
+     "arabic"
+    ],
+    "title": "Example",
+    "type": "object"
+   },
+   "Homograph": {
+    "description": "Same (or nearly same) letters, different pronunciation and meaning — NOT a synonym.",
+    "properties": {
+     "vocalized": {
+      "title": "Vocalized",
+      "type": "string"
+     },
+     "transliteration": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Transliteration"
+     },
+     "meaning": {
+      "title": "Meaning",
+      "type": "string"
+     },
+     "pos": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pos"
+     },
+     "example": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Example"
+     },
+     "example_translation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Example Translation"
+     },
+     "fits_context": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Fits Context"
+     }
+    },
+    "required": [
+     "vocalized",
+     "meaning"
+    ],
+    "title": "Homograph",
+    "type": "object"
+   },
+   "Interpretation": {
+    "properties": {
+     "reading": {
+      "title": "Reading",
+      "type": "string"
+     },
+     "translation": {
+      "title": "Translation",
+      "type": "string"
+     },
+     "when": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "When"
+     }
+    },
+    "required": [
+     "reading",
+     "translation"
+    ],
+    "title": "Interpretation",
+    "type": "object"
+   },
+   "RegionalUsage": {
+    "properties": {
+     "region": {
+      "title": "Region",
+      "type": "string"
+     },
+     "variety": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Variety"
+     },
+     "meaning": {
+      "title": "Meaning",
+      "type": "string"
+     },
+     "frequency": {
+      "default": "unknown",
+      "enum": [
+       "common",
+       "regional",
+       "rare",
+       "unknown"
+      ],
+      "title": "Frequency",
+      "type": "string"
+     }
+    },
+    "required": [
+     "region",
+     "meaning"
+    ],
+    "title": "RegionalUsage",
+    "type": "object"
+   },
+   "Sense": {
+    "properties": {
+     "meaning": {
+      "title": "Meaning",
+      "type": "string"
+     },
+     "translation": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Translation"
+     },
+     "vocalized": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Vocalized"
+     },
+     "is_contextual_choice": {
+      "default": false,
+      "title": "Is Contextual Choice",
+      "type": "boolean"
+     },
+     "regions": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Regions",
+      "type": "array"
+     }
+    },
+    "required": [
+     "meaning"
+    ],
+    "title": "Sense",
+    "type": "object"
+   },
+   "Synonym": {
+    "properties": {
+     "word": {
+      "title": "Word",
+      "type": "string"
+     },
+     "vocalized": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Vocalized"
+     },
+     "transliteration": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Transliteration"
+     },
+     "difference": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Difference"
+     }
+    },
+    "required": [
+     "word"
+    ],
+    "title": "Synonym",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "detected_language": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Detected Language"
+   },
+   "detected_variety": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Detected Variety"
+   },
+   "source_vocalized": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Source Vocalized"
+   },
+   "translation": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Translation"
+   },
+   "translation_vocalized": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Translation Vocalized"
+   },
+   "transliteration": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Transliteration"
+   },
+   "msa_equivalent": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Msa Equivalent"
+   },
+   "msa_equivalent_vocalized": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Msa Equivalent Vocalized"
+   },
+   "meaning_in_context": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Meaning In Context"
+   },
+   "senses": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Sense"
+    },
+    "title": "Senses",
+    "type": "array"
+   },
+   "synonyms": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Synonym"
+    },
+    "title": "Synonyms",
+    "type": "array"
+   },
+   "homographs": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Homograph"
+    },
+    "title": "Homographs",
+    "type": "array"
+   },
+   "regional_usage": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/RegionalUsage"
+    },
+    "title": "Regional Usage",
+    "type": "array"
+   },
+   "examples": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/Example"
+    },
+    "title": "Examples",
+    "type": "array"
+   },
+   "diacritic_choices": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/DiacriticChoice"
+    },
+    "title": "Diacritic Choices",
+    "type": "array"
+   },
+   "msa_diacritic_choices": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/DiacriticChoice"
+    },
+    "title": "Msa Diacritic Choices",
+    "type": "array"
+   },
+   "clarification": {
+    "$ref": "#/$defs/Clarification",
+    "default": {
+     "needed": false,
+     "question": null,
+     "interpretations": []
+    }
+   },
+   "confidence": {
+    "anyOf": [
+     {
+      "maximum": 1,
+      "minimum": 0,
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Confidence"
+   },
+   "notes": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Notes"
+   },
+   "word": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Word"
+   }
+  },
+  "title": "AIWordDetails",
+  "type": "object"
+ },
+ "DiacritizeRequest": {
+  "$defs": {
+   "CandidateReading": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "diac": {
+      "title": "Diac",
+      "type": "string"
+     },
+     "lemma": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Lemma"
+     },
+     "pos": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Pos"
+     },
+     "gloss": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Gloss"
+     },
+     "sources": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Sources",
+      "type": "array"
+     }
+    },
+    "required": [
+     "id",
+     "diac"
+    ],
+    "title": "CandidateReading",
+    "type": "object"
+   },
+   "DialectEvidence": {
+    "properties": {
+     "variety": {
+      "title": "Variety",
+      "type": "string"
+     },
+     "variety_score": {
+      "title": "Variety Score",
+      "type": "number"
+     },
+     "low_confidence": {
+      "title": "Low Confidence",
+      "type": "boolean"
+     },
+     "top": {
+      "default": [],
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Top",
+      "type": "array"
+     },
+     "user_override": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "User Override"
+     }
+    },
+    "required": [
+     "variety",
+     "variety_score",
+     "low_confidence"
+    ],
+    "title": "DialectEvidence",
+    "type": "object"
+   },
+   "LinguisticContext": {
+    "description": "Computed by ArabLingo before calling the AI.",
+    "properties": {
+     "script": {
+      "enum": [
+       "arabic",
+       "latin",
+       "mixed",
+       "other"
+      ],
+      "title": "Script",
+      "type": "string"
+     },
+     "dialect": {
+      "anyOf": [
+       {
+        "$ref": "#/$defs/DialectEvidence"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null
+     },
+     "tokens": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/TokenEvidence"
+      },
+      "title": "Tokens",
+      "type": "array"
+     }
+    },
+    "required": [
+     "script"
+    ],
+    "title": "LinguisticContext",
+    "type": "object"
+   },
+   "TokenEvidence": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "word": {
+      "title": "Word",
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "confident",
+       "ambiguous",
+       "engines_disagree",
+       "unknown_word"
+      ],
+      "title": "Status",
+      "type": "string"
+     },
+     "engine_choice": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Engine Choice"
+     },
+     "candidates": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/CandidateReading"
+      },
+      "title": "Candidates",
+      "type": "array"
+     }
+    },
+    "required": [
+     "index",
+     "word",
+     "status"
+    ],
+    "title": "TokenEvidence",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "text": {
+    "title": "Text",
+    "type": "string"
+   },
+   "variety": {
+    "default": "msa",
+    "title": "Variety",
+    "type": "string"
+   },
+   "context": {
+    "$ref": "#/$defs/LinguisticContext"
+   }
+  },
+  "required": [
+   "text",
+   "context"
+  ],
+  "title": "DiacritizeRequest",
+  "type": "object"
+ },
+ "AIDiacritization": {
+  "$defs": {
+   "Clarification": {
+    "properties": {
+     "needed": {
+      "default": false,
+      "title": "Needed",
+      "type": "boolean"
+     },
+     "question": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Question"
+     },
+     "interpretations": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/Interpretation"
+      },
+      "title": "Interpretations",
+      "type": "array"
+     }
+    },
+    "title": "Clarification",
+    "type": "object"
+   },
+   "DiacriticChoice": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "candidate_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Candidate Id"
+     },
+     "diac": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Diac"
+     },
+     "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "index",
+     "confidence"
+    ],
+    "title": "DiacriticChoice",
+    "type": "object"
+   },
+   "Interpretation": {
+    "properties": {
+     "reading": {
+      "title": "Reading",
+      "type": "string"
+     },
+     "translation": {
+      "title": "Translation",
+      "type": "string"
+     },
+     "when": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "When"
+     }
+    },
+    "required": [
+     "reading",
+     "translation"
+    ],
+    "title": "Interpretation",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "choices": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/DiacriticChoice"
+    },
+    "title": "Choices",
+    "type": "array"
+   },
+   "clarification": {
+    "$ref": "#/$defs/Clarification",
+    "default": {
+     "needed": false,
+     "question": null,
+     "interpretations": []
+    }
+   }
+  },
+  "title": "AIDiacritization",
+  "type": "object"
+ },
+ "InputCheckRequest": {
+  "$defs": {
+   "DialectEvidence": {
+    "properties": {
+     "variety": {
+      "title": "Variety",
+      "type": "string"
+     },
+     "variety_score": {
+      "title": "Variety Score",
+      "type": "number"
+     },
+     "low_confidence": {
+      "title": "Low Confidence",
+      "type": "boolean"
+     },
+     "top": {
+      "default": [],
+      "items": {
+       "additionalProperties": true,
+       "type": "object"
+      },
+      "title": "Top",
+      "type": "array"
+     },
+     "user_override": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "User Override"
+     }
+    },
+    "required": [
+     "variety",
+     "variety_score",
+     "low_confidence"
+    ],
+    "title": "DialectEvidence",
+    "type": "object"
+   },
+   "InputCandidate": {
+    "properties": {
+     "id": {
+      "title": "Id",
+      "type": "string"
+     },
+     "text": {
+      "title": "Text",
+      "type": "string"
+     },
+     "error_type": {
+      "enum": [
+       "typo",
+       "missing_letter",
+       "extra_letter",
+       "substituted_letter",
+       "swapped_letters",
+       "keyboard_typo",
+       "keyboard_layout",
+       "ocr_error",
+       "missing_space",
+       "extra_space",
+       "wrong_word",
+       "unintended_input"
+      ],
+      "title": "Error Type",
+      "type": "string"
+     },
+     "known_in": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Known In",
+      "type": "array"
+     },
+     "local_score": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Local Score"
+     }
+    },
+    "required": [
+     "id",
+     "text",
+     "error_type"
+    ],
+    "title": "InputCandidate",
+    "type": "object"
+   },
+   "InputToken": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "word": {
+      "title": "Word",
+      "type": "string"
+     }
+    },
+    "required": [
+     "index",
+     "word"
+    ],
+    "title": "InputToken",
+    "type": "object"
+   },
+   "SuspiciousToken": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "word": {
+      "title": "Word",
+      "type": "string"
+     },
+     "reasons": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "title": "Reasons",
+      "type": "array"
+     },
+     "candidates": {
+      "default": [],
+      "items": {
+       "$ref": "#/$defs/InputCandidate"
+      },
+      "title": "Candidates",
+      "type": "array"
+     },
+     "local_confidence": {
+      "anyOf": [
+       {
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Local Confidence"
+     }
+    },
+    "required": [
+     "index",
+     "word"
+    ],
+    "title": "SuspiciousToken",
+    "type": "object"
+   }
+  },
+  "description": "Sent BEFORE translation. The AI only reviews the input; it must not translate it.",
+  "properties": {
+   "text": {
+    "title": "Text",
+    "type": "string"
+   },
+   "input_method": {
+    "default": "text",
+    "enum": [
+     "text",
+     "voice",
+     "image",
+     "handwriting"
+    ],
+    "title": "Input Method",
+    "type": "string"
+   },
+   "source_language": {
+    "default": "auto",
+    "title": "Source Language",
+    "type": "string"
+   },
+   "source_dialect": {
+    "default": "auto",
+    "title": "Source Dialect",
+    "type": "string"
+   },
+   "ui_language": {
+    "default": "en",
+    "enum": [
+     "ar",
+     "en"
+    ],
+    "title": "Ui Language",
+    "type": "string"
+   },
+   "tokens": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/InputToken"
+    },
+    "title": "Tokens",
+    "type": "array"
+   },
+   "suspicious": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/SuspiciousToken"
+    },
+    "title": "Suspicious",
+    "type": "array"
+   },
+   "dialect": {
+    "anyOf": [
+     {
+      "$ref": "#/$defs/DialectEvidence"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null
+   },
+   "ocr_confidence": {
+    "anyOf": [
+     {
+      "type": "number"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Ocr Confidence"
+   }
+  },
+  "required": [
+   "text"
+  ],
+  "title": "InputCheckRequest",
+  "type": "object"
+ },
+ "AIInputCheck": {
+  "$defs": {
+   "InputSuggestion": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "span": {
+      "default": 1,
+      "maximum": 2,
+      "minimum": 1,
+      "title": "Span",
+      "type": "integer"
+     },
+     "original": {
+      "title": "Original",
+      "type": "string"
+     },
+     "suggestion": {
+      "title": "Suggestion",
+      "type": "string"
+     },
+     "candidate_id": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Candidate Id"
+     },
+     "error_type": {
+      "default": "typo",
+      "enum": [
+       "typo",
+       "missing_letter",
+       "extra_letter",
+       "substituted_letter",
+       "swapped_letters",
+       "keyboard_typo",
+       "keyboard_layout",
+       "ocr_error",
+       "missing_space",
+       "extra_space",
+       "wrong_word",
+       "unintended_input"
+      ],
+      "title": "Error Type",
+      "type": "string"
+     },
+     "confidence": {
+      "maximum": 1,
+      "minimum": 0,
+      "title": "Confidence",
+      "type": "number"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "index",
+     "original",
+     "suggestion",
+     "confidence"
+    ],
+    "title": "InputSuggestion",
+    "type": "object"
+   },
+   "ValidToken": {
+    "properties": {
+     "index": {
+      "title": "Index",
+      "type": "integer"
+     },
+     "word": {
+      "title": "Word",
+      "type": "string"
+     },
+     "kind": {
+      "default": "valid",
+      "enum": [
+       "dialect",
+       "colloquial",
+       "name",
+       "foreign",
+       "rare_word",
+       "abbreviation",
+       "valid"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "variety": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Variety"
+     },
+     "reason": {
+      "anyOf": [
+       {
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "default": null,
+      "title": "Reason"
+     }
+    },
+    "required": [
+     "index",
+     "word"
+    ],
+    "title": "ValidToken",
+    "type": "object"
+   }
+  },
+  "properties": {
+   "suggestions": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/InputSuggestion"
+    },
+    "title": "Suggestions",
+    "type": "array"
+   },
+   "valid_tokens": {
+    "default": [],
+    "items": {
+     "$ref": "#/$defs/ValidToken"
+    },
+    "title": "Valid Tokens",
+    "type": "array"
+   },
+   "notes": {
+    "anyOf": [
+     {
+      "type": "string"
+     },
+     {
+      "type": "null"
+     }
+    ],
+    "default": null,
+    "title": "Notes"
+   }
+  },
+  "title": "AIInputCheck",
+  "type": "object"
+ }
+}
