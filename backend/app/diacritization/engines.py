@@ -27,6 +27,14 @@ log = logging.getLogger(__name__)
 warnings.filterwarnings("ignore", category=SyntaxWarning)
 
 
+LOW_MEMORY_REASON = ("disabled on this server (LOW_MEMORY=true): this model needs more memory than the server has")
+
+
+def low_memory() -> bool:
+    from ..config import get_settings
+    return get_settings().low_memory
+
+
 @dataclass
 class WordReading:
     diac: str                       # vocalized form
@@ -87,6 +95,8 @@ class _CamelBase(Engine):
 
     def available(self):
         """Cheap check (no model loading): library importable and model data present on disk."""
+        if low_memory():
+            return False, LOW_MEMORY_REASON
         try:
             from camel_tools.data import CATALOGUE
             path = CATALOGUE.get_dataset(self.component, self.dataset).path
@@ -220,6 +230,8 @@ class Shakkala(Engine):
             return Shakkala._state
 
     def available(self):
+        if low_memory():
+            return False, LOW_MEMORY_REASON
         import importlib.util
         if os.getenv("ENABLE_SHAKKALA", "0").lower() not in ("1", "true"):
             return False, "disabled (set ENABLE_SHAKKALA=1 and install requirements-optional.txt)"

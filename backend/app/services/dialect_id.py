@@ -75,6 +75,9 @@ class DialectService:
             return DialectService._model
 
     def available(self):
+        from ..diacritization.engines import LOW_MEMORY_REASON, low_memory
+        if low_memory():                       # MADAR-26 needs ~250 MB of RAM
+            return False, LOW_MEMORY_REASON
         try:
             from camel_tools.data import CATALOGUE
             path = CATALOGUE.get_dataset("DialectID").path

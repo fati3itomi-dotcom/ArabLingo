@@ -70,6 +70,12 @@ class Settings(BaseSettings):
     enable_shakkala: bool = False
     preload_models: bool = True
 
+    # Small servers (e.g. Render free, 512 MB RAM). LOW_MEMORY=true never loads CAMeL BERT / MLE, the CAMeL
+    # morphology databases (~400 MB each) or the MADAR dialect model (~250 MB). Mishkal (~55 MB) is the local
+    # MSA diacritizer; the AI provider resolves its ambiguous readings, identifies the dialect and vocalizes
+    # dialect text. Keep it false on machines with enough memory (all local models are used).
+    low_memory: bool = False
+
     # Public test deployments
     show_setup_hints: bool = True      # false on a public site: hide "how to enable" developer instructions
 

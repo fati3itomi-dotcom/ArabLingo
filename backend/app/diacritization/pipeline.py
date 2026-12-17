@@ -21,7 +21,7 @@ from dataclasses import dataclass, field
 
 from .analyzer import MorphAnalyzer
 from .arabic import FATHA, SHADDA, SUKUN, SUN_LETTERS, has_arabic, normalize_for_compare, split_letters, strip_diacritics
-from .engines import PRIMARY_BY_VARIETY, REGISTRY, SECONDARY, TokenResult
+from .engines import PRIMARY_BY_VARIETY, REGISTRY, SECONDARY, TokenResult, low_memory
 
 DIACRITIZED_VARIETIES = {"msa", "egy"}          # varieties with a real diacritizing model
 _TOKEN_RE = re.compile(r"[ء-يًٰ-ْـ]+|[A-Za-z0-9]+|\S")
@@ -162,26 +162,34 @@ class DiacritizationPipeline:
         text = text.strip()
         words = tokenize(text)
         diac_variety = variety if variety in DIACRITIZED_VARIETIES else None
+        low = low_memory()
+        if low and diac_variety == "egy":       # the Egyptian diacritizer (CAMeL BERT) is not loaded on this server
+            diac_variety = None
         if diac_variety is None:
             toks = [Token(i, w, w, status="no_model" if has_arabic(w) else "not_arabic", source="none")
                     for i, w in enumerate(words)]
             res = PipelineResult(text, variety, None, None, toks)
-            res.notes.append(
-                "No reliable automatic diacritizer exists for this dialect: CAMeL Tools' Gulf and Levantine models "
-                "analyze morphology but return no diacritics, and Mishkal is MSA-only. Pronunciation comes from the "
-                "AI (marked unverified) and the fully vocalized MSA equivalent is produced by the MSA pipeline.")
+            if low and variety in DIACRITIZED_VARIETIES:
+                res.notes.append("This server runs with LOW_MEMORY=true, so the local diacritizer for this variety is "
+                                 "not loaded. Pronunciation comes from the AI (letters checked, marked unverified).")
+            else:
+                res.notes.append(
+                    "No reliable automatic diacritizer exists for this dialect: CAMeL Tools' Gulf and Levantine models "
+                    "analyze morphology but return no diacritics, and Mishkal is MSA-only. Pronunciation comes from the "
+                    "AI (marked unverified) and the fully vocalized MSA equivalent is produced by the MSA pipeline.")
             for t in toks:
                 if t.status == "no_model":
                     t.candidates = self._analyzer_candidates(t, variety)
             return res
 
-        primary = REGISTRY[PRIMARY_BY_VARIETY[diac_variety]]
+        # LOW_MEMORY: Mishkal (~55 MB) is the only local diacritizer; the AI picks among its readings
+        primary = REGISTRY["mishkal" if low else PRIMARY_BY_VARIETY[diac_variety]]
         ok, why = primary.available()
         if not ok:
             raise RuntimeError(why)
         p_out = primary.diacritize(strip_diacritics(text))
         s_out = None
-        secondary = REGISTRY[SECONDARY] if (use_secondary and diac_variety == "msa") else None
+        secondary = REGISTRY[SECONDARY] if (use_secondary and diac_variety == "msa" and not low) else None
         if secondary and secondary.available()[0]:
             s_out = secondary.diacritize(strip_diacritics(text))
 
@@ -207,7 +215,7 @@ class DiacritizationPipeline:
             tok.engine_choice = pt.diac
             tok.vocalized = complete_marks(pt.diac)
             tok.secondary_choice = st.diac if st else None
-            tok.candidates = self._merge(pt.alternatives, st, i, w, diac_variety)
+            tok.candidates = self._merge(pt.alternatives, st, i, w, diac_variety, primary.name if low else "camel")
             # status
             scored = [a for a in pt.alternatives if a.score is not None]
             if scored:
@@ -217,6 +225,10 @@ class DiacritizationPipeline:
                 if len(top_lemmas) > 1:
                     tok.status = "ambiguous"
                     tok.reason = "Several readings with different meanings scored equally; context must decide."
+            if low and len({core(c.diac) for c in tok.candidates}) > 1:
+                tok.status = "ambiguous"
+                tok.reason = ("Mishkal proposes several readings (different words or forms); the context must decide. "
+                              "This server runs with LOW_MEMORY=true, without the CAMeL Tools models.")
             if tok.status == "confident" and st and core(st.diac) != core(pt.diac):
                 # flag only when Mishkal's reading is a different *word* (another lemma), not a vowel slip
                 chosen_lemma = pt.alternatives[0].lemma if pt.alternatives else None
@@ -314,7 +326,7 @@ class DiacritizationPipeline:
             out.append(Candidate(f"t{t.index}a{k}", r["diac"], r["lemma"], r["pos"], r["gloss"], None, [f"analyzer-{an.variety}"]))
         return out
 
-    def _merge(self, alts, st: TokenResult | None, i: int, w: str, variety: str) -> list[Candidate]:
+    def _merge(self, alts, st: TokenResult | None, i: int, w: str, variety: str, src_name: str = "camel") -> list[Candidate]:
         """Candidates: primary engine readings (ranked) + Mishkal choice + analyzer readings, deduplicated."""
         cands: list[Candidate] = []
         seen: dict[tuple, Candidate] = {}
@@ -330,7 +342,7 @@ class DiacritizationPipeline:
             cands.append(c)
 
         for a in alts:
-            add(a.diac, a.lemma, a.pos, a.gloss, a.score, "camel")
+            add(a.diac, a.lemma, a.pos, a.gloss, a.score, src_name)
         if st and st.diac != strip_diacritics(st.diac):
             match = next((c for c in cands if core(c.diac) == core(st.diac)), None)
             if match:

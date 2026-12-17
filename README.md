@@ -93,6 +93,8 @@ python -m evaluation.run_eval            # diacritization comparison → evaluat
 
 ## Deployment
 
+- **Small servers (Render free, 512 MB):** set `LOW_MEMORY=true`. CAMeL BERT/MLE, the morphology databases and MADAR are not loaded; Mishkal and the AI provider take over (about 135 MB measured). Details: `docs/LOW_MEMORY.md`.
+
 - **Public expert-testing site (no AI): Hugging Face Spaces (Docker) + Neon Postgres.** Arabic step-by-step guide: `docs/DEPLOY_AR.md`; upload script: `scripts/deploy_hf.sh USERNAME/SPACE`. Relevant settings: `AI_PROVIDER=none`, `SHOW_SETUP_HINTS=false`, `DATABASE_URL` (plain `postgresql://` URLs are accepted).
 
 - **One container.** `docker build -t arablingo . && docker run -p 8000:8000 --env-file backend/.env arablingo`. It bundles the built frontend, Tesseract and the CAMeL models.

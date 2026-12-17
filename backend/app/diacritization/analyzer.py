@@ -30,6 +30,9 @@ class MorphAnalyzer:
         self.variety = variety if variety in DB_BY_VARIETY else "msa"
 
     def _an(self):
+        from .engines import LOW_MEMORY_REASON, low_memory
+        if low_memory():
+            raise RuntimeError(LOW_MEMORY_REASON)
         with self._lock:
             if self.variety not in self._cache:
                 from camel_tools.morphology.analyzer import Analyzer
@@ -38,6 +41,9 @@ class MorphAnalyzer:
             return self._cache[self.variety]
 
     def available(self):
+        from .engines import LOW_MEMORY_REASON, low_memory
+        if low_memory():                       # each database needs ~400 MB of RAM
+            return False, LOW_MEMORY_REASON
         try:
             from camel_tools.data import CATALOGUE
             path = CATALOGUE.get_dataset("MorphologyDB", DB_BY_VARIETY[self.variety]).path

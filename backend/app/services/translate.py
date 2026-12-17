@@ -12,10 +12,12 @@ from ..ai.schemas import (DialectEvidence, LinguisticContext, TokenEvidence, Tra
 from ..db.models import TranslationResult
 from ..diacritization.arabic import has_arabic, normalize_for_compare, strip_diacritics
 from ..diacritization.pipeline import PIPELINE, PipelineResult, core, tokenize
-from .dialect_id import DIAC_VARIETY, DialectService
+from ..config import get_settings
+from .dialect_id import DIAC_VARIETY, DialectService, dialect_markers
 
 log = logging.getLogger(__name__)
 DIALECT = DialectService()
+DIALECT_CODES = set(DIAC_VARIETY)             # varieties the AI may report in detected_variety
 ARABIC_TARGET_VARIETY = {"msa": "msa", "glf": "glf", "egy": "egy", "lev": "lev", "iraqi": "iraqi",
                          "maghrebi": "maghrebi", "yemeni": "yemeni", "sudanese": "sudanese"}
 
@@ -32,8 +34,30 @@ def _norm(t: str) -> str:
     return re.sub(r"[^ء-يA-Za-z0-9 ]", "", strip_diacritics(t)).strip()
 
 
+def _low_memory_detection(text: str, variety: str, source: str) -> dict:
+    """Dialect evidence when the MADAR model is not loaded (LOW_MEMORY=true): dialect words or the AI."""
+    from .dialect_id import VARIETY_LABEL
+    reason = {"markers": "Dialect words found in the text (the MADAR model is not loaded on this server).",
+              "ai": "Identified by the AI (the MADAR model is not loaded on this server)."}[source]
+    return {"is_msa": variety == "msa", "variety": variety, "variety_label": VARIETY_LABEL.get(variety, variety),
+            "variety_score": 0.0, "decision_reason": reason, "markers": dialect_markers(text), "model": None,
+            "varieties": [], "top": [], "low_confidence": True, "source": source}
+
+
 def identify_variety(text: str, source_dialect: str) -> tuple[str, dict | None, str | None]:
     """Returns (variety, dialect_detection or None, user_override or None)."""
+    if get_settings().low_memory and not DIALECT.available()[0]:
+        if source_dialect and source_dialect not in ("auto", ""):
+            return source_dialect, None, source_dialect
+        markers = dialect_markers(text)
+        if markers:                     # majority vote of the dialect-specific words
+            counts: dict[str, int] = {}
+            for m in markers:
+                for v in m["varieties"]:
+                    counts[v] = counts.get(v, 0) + 1
+            best = sorted(counts, key=lambda v: (-counts[v], v))[0]
+            return best, _low_memory_detection(text, best, "markers"), None
+        return "msa", None, None        # provisional: the AI may identify a dialect (see translate())
     if source_dialect and source_dialect not in ("auto", ""):
         det = None
         if DIALECT.available()[0]:
@@ -136,6 +160,14 @@ def translate(db: Session, body) -> dict:
 
     msa = None
     target_diac = None
+    if data is not None and get_settings().low_memory and script in ("arabic", "mixed") \
+            and not detection["user_override"] and data.detected_variety in DIALECT_CODES \
+            and data.detected_variety != variety:
+        # no MADAR model on this server: the AI's dialect identification decides, and the local
+        # pipeline is re-run for that variety (dialects have no local diacritizer -> AI vocalization)
+        variety = data.detected_variety
+        detection.update(variety=variety, dialect=_low_memory_detection(text, variety, "ai"))
+        src_res, pipeline_error = _pipeline(text, variety)
     if data is not None:
         if src_res:
             ai["rejected_choices"] = PIPELINE.apply_ai(src_res, data.diacritic_choices)
